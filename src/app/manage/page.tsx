@@ -2295,8 +2295,107 @@ function PaymentDialog({ lead, onClose, onRecorded }: { lead: Lead; onClose: () 
   )
 }
 
+// --- Money charts -----------------------------------------------------------
+// Hand-drawn SVG (no chart library). Colours checked for colour-blind safety
+// and 3:1 contrast on white with the dataviz validator.
+const C_COST = '#A8893E' // job costs (gold-dark)
+const C_ADS = '#3B63B5' // ads & overhead
+const C_PROFIT = '#1E8A5A' // profit / jobs
+type MonthRow = { k: string; leads: number; jobs: number; revenue: number; jobCost: number; adsOver: number; profit: number }
+type BarSeries = { key: string; label: string; color: string; value: (r: MonthRow) => number }
+
+const addMonth = (k: string, d: number) => {
+  const [y, m] = k.split('-').map(Number)
+  const dt = new Date(y, m - 1 + d, 1)
+  return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`
+}
+const shortMonth = (k: string) => new Date(k + '-01T00:00:00').toLocaleString('en-US', { month: 'short' })
+function niceMax(v: number) {
+  if (v <= 0) return 1
+  const p = 10 ** Math.floor(Math.log10(v))
+  const n = v / p
+  return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p
+}
+const axisMoney = (n: number) => (n >= 1000 ? `$${+(n / 1000).toFixed(1)}k` : `$${Math.round(n)}`)
+// Rect with only the top corners rounded (data end), flat on the baseline.
+const topRounded = (x: number, y: number, w: number, h: number, r: number) => {
+  const rr = Math.min(r, w / 2, h)
+  return `M${x},${y + h}V${y + rr}Q${x},${y} ${x + rr},${y}H${x + w - rr}Q${x + w},${y} ${x + w},${y + rr}V${y + h}Z`
+}
+
+function MonthBars({ rows, series, mode, selected, onPick, money }: {
+  rows: MonthRow[]; series: BarSeries[]; mode: 'stack' | 'group'; selected: string; onPick: (k: string) => void; money: boolean
+}) {
+  const W = 340, H = 170, L = 38, R = 4, T = 8, B = 22
+  const pw = W - L - R, ph = H - T - B
+  const totals = rows.map((r) => (mode === 'stack' ? series.reduce((s, x) => s + Math.max(0, x.value(r)), 0) : Math.max(...series.map((x) => x.value(r)))))
+  let max = niceMax(Math.max(0, ...totals))
+  if (!money) max = Math.max(2, Math.ceil(Math.max(0, ...totals) / 2) * 2) // whole-number ticks for counts
+  const y = (v: number) => T + ph - (v / max) * ph
+  const slot = pw / Math.max(1, rows.length)
+  const ticks = [0, max / 2, max]
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto select-none" role="img" aria-label="Monthly chart">
+      {ticks.map((t) => (
+        <g key={t}>
+          <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke="#E7E5E4" strokeWidth={1} />
+          <text x={L - 5} y={y(t) + 3.5} textAnchor="end" fontSize={9.5} fill="#8A8A8A">{money ? axisMoney(t) : Math.round(t)}</text>
+        </g>
+      ))}
+      {rows.map((r, i) => {
+        const x0 = L + i * slot
+        const sel = r.k === selected
+        let bars: JSX.Element[] = []
+        if (mode === 'stack') {
+          const bw = Math.min(26, slot * 0.62)
+          const bx = x0 + (slot - bw) / 2
+          const segs = series.map((s) => ({ s, v: Math.max(0, s.value(r)) })).filter((x) => x.v > 0)
+          let base = 0
+          bars = segs.map(({ s, v }, j) => {
+            const top = j === segs.length - 1
+            const yTop = y(base + v), yBot = y(base)
+            base += v
+            const h = Math.max(0, yBot - yTop - (j > 0 ? 2 : 0)) // 2px surface gap between segments
+            return top
+              ? <path key={s.key} d={topRounded(bx, yTop, bw, h, 4)} fill={s.color} />
+              : <rect key={s.key} x={bx} y={yTop} width={bw} height={h} fill={s.color} />
+          })
+        } else {
+          const bw = Math.min(11, (slot * 0.72 - 2) / series.length)
+          const gx = x0 + (slot - (bw * series.length + 2 * (series.length - 1))) / 2
+          bars = series.map((s, j) => {
+            const v = Math.max(0, s.value(r))
+            const h = y(0) - y(v)
+            return v > 0 ? <path key={s.key} d={topRounded(gx + j * (bw + 2), y(v), bw, h, 3)} fill={s.color} /> : <g key={s.key} />
+          })
+        }
+        return (
+          <g key={r.k} onClick={() => onPick(r.k)} style={{ cursor: 'pointer' }}>
+            {sel && <rect x={x0 + 1} y={T} width={slot - 2} height={ph} rx={6} fill="#F5F0E3" />}
+            {bars}
+            <text x={x0 + slot / 2} y={H - 7} textAnchor="middle" fontSize={10} fontWeight={sel ? 700 : 400} fill={sel ? '#1C1C1C' : '#8A8A8A'}>{shortMonth(r.k)}</text>
+            <rect x={x0} y={0} width={slot} height={H} fill="transparent" />
+          </g>
+        )
+      })}
+    </svg>
+  )
+}
+
+function Legend({ items }: { items: { label: string; color: string }[] }) {
+  return (
+    <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-warm-grey">
+      {items.map((it) => (
+        <span key={it.label} className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-sm" style={{ background: it.color }} />{it.label}</span>
+      ))}
+    </div>
+  )
+}
+
 function ReportsView({ leads, onOpen, onPay }: { leads: Lead[]; onOpen: (l: Lead) => void; onPay: (l: Lead) => void }) {
   const [period, setPeriod] = useState<'month' | 'all'>('month')
+  const [selMonth, setSelMonth] = useState(() => toISO(new Date()).slice(0, 7))
+  const [chartSpan, setChartSpan] = useState<6 | 12>(6)
   const [scriptsOpen, setScriptsOpen] = useState(false)
   const [copied, setCopied] = useState('')
   const [settings, setSettings] = useState<Settings>({})
@@ -2360,10 +2459,12 @@ function ReportsView({ leads, onOpen, onPay }: { leads: Lead[]; onOpen: (l: Lead
   }
 
   const thisMonth = toISO(new Date()).slice(0, 7)
+  const periodName = period === 'all' ? 'all time' : selMonth === thisMonth ? 'this month' : monthLabel(selMonth)
+  const adMonth = period === 'all' ? thisMonth : selMonth // which month the manual ad-spend box edits
   const T = useMemo(() => ({ ...DEFAULT_TARGETS, ...(settings.targets || {}) }), [settings.targets])
   const scoped = useMemo(
-    () => (period === 'all' ? leads : leads.filter((l) => monthKey(l.date) === thisMonth)),
-    [leads, period, thisMonth]
+    () => (period === 'all' ? leads : leads.filter((l) => monthKey(l.date) === selMonth)),
+    [leads, period, selMonth]
   )
 
   // Money collected (period): full value for Paid jobs, deposit for the rest.
@@ -2443,8 +2544,8 @@ function ReportsView({ leads, onOpen, onPay }: { leads: Lead[]; onOpen: (l: Lead
   // Month keys covered by the current period (this month, or all configured months).
   const monthsCfg = settings.months || {}
   const scopeKeys = useMemo(
-    () => (period === 'month' ? [thisMonth] : Array.from(new Set(leads.map((l) => monthKey(l.date)).filter((k) => k !== 'other')))),
-    [period, thisMonth, leads]
+    () => (period === 'month' ? [selMonth] : Array.from(new Set(leads.map((l) => monthKey(l.date)).filter((k) => k !== 'other')))),
+    [period, selMonth, leads]
   )
   const defaultOverhead = settings.defaultOverhead || 0
   // A month with no overhead entered inherits the default; an explicit 0 stays 0.
@@ -2505,12 +2606,56 @@ function ReportsView({ leads, onOpen, onPay }: { leads: Lead[]; onOpen: (l: Lead
     return Object.entries(m).sort((a, b) => (a[0] < b[0] ? 1 : -1)).slice(0, 12)
   }, [leads])
 
+  // Chart data: one row per month for the last 6 / 12 months (no gaps), ending
+  // at whichever is later: this month or the month being viewed. Starts no
+  // earlier than the first month with any lead, so empty history isn't drawn.
+  const chartEnd = selMonth > thisMonth ? selMonth : thisMonth
+  const chartRows = useMemo<MonthRow[]>(() => {
+    const first = leads.map((l) => monthKey(l.date)).filter((k) => k !== 'other').sort()[0] || thisMonth
+    const rows: MonthRow[] = []
+    for (let i = chartSpan - 1; i >= 0; i--) {
+      const k = addMonth(chartEnd, -i)
+      if (k < first) continue
+      const inMonth = leads.filter((l) => monthKey(l.date) === k)
+      const won = inMonth.filter((l) => WON.includes(normalize(l.status)))
+      const revenue = won.reduce((s, l) => s + num(l.value), 0)
+      const jobCost = won.reduce((s, l) => s + num(l.material) + num(l.install), 0)
+      const adsOver = (monthsCfg[k]?.adSpend || 0) + effOverhead(k)
+      rows.push({ k, leads: inMonth.length, jobs: won.length, revenue, jobCost, adsOver, profit: revenue - jobCost - adsOver })
+    }
+    return rows
+  }, [leads, chartSpan, chartEnd, thisMonth, settings]) // eslint-disable-line react-hooks/exhaustive-deps
+  const focusMonth = period === 'month' ? selMonth : thisMonth
+  const focusRow = chartRows.find((r) => r.k === focusMonth)
+  const prevRow = chartRows.find((r) => r.k === addMonth(focusMonth, -1))
+  const pickMonth = (k: string) => { setPeriod('month'); setSelMonth(k) }
+  const change = (cur: number, prev: number | undefined) => {
+    if (!prev) return null
+    const pct = Math.round(((cur - prev) / prev) * 100)
+    return { pct, up: pct >= 0 }
+  }
+
   return (
     <div className="space-y-4">
+      {/* Period: step back / forward a month at a time, or all time */}
       <div className="flex gap-2">
-        <button onClick={() => setPeriod('month')} className={segCls(period === 'month')}>This month</button>
+        <div className={`flex-[2] flex items-center rounded-full border ${period === 'month' ? 'bg-charcoal border-charcoal text-white' : 'bg-white border-stone-200 text-charcoal'}`}>
+          <button aria-label="Previous month" onClick={() => pickMonth(addMonth(period === 'month' ? selMonth : thisMonth, -1))} className="w-10 h-9 flex items-center justify-center">
+            <Icon name="chevron-left" className="w-4 h-4" />
+          </button>
+          <button onClick={() => setPeriod('month')} className="flex-1 text-[13px] font-semibold whitespace-nowrap">
+            {selMonth === thisMonth ? `This month · ${shortMonth(selMonth)}` : monthLabel(selMonth)}
+          </button>
+          <button aria-label="Next month" disabled={period === 'month' && selMonth >= thisMonth}
+            onClick={() => pickMonth(addMonth(selMonth, 1))} className="w-10 h-9 flex items-center justify-center disabled:opacity-30">
+            <Icon name="chevron-right" className="w-4 h-4" />
+          </button>
+        </div>
         <button onClick={() => setPeriod('all')} className={segCls(period === 'all')}>All time</button>
       </div>
+      {period === 'month' && selMonth !== thisMonth && (
+        <button onClick={() => setSelMonth(thisMonth)} className="-mt-2 text-[11px] text-warm-grey underline">Back to this month</button>
+      )}
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
         <Stat label="Revenue" value={dollars(stats.revenue)} highlight />
@@ -2518,6 +2663,78 @@ function ReportsView({ leads, onOpen, onPay }: { leads: Lead[]; onOpen: (l: Lead
         <Stat label="Booked" value={String(stats.booked)} />
         <Stat label="Win rate" value={stats.winRate ? `${stats.winRate}%` : '—'} />
       </div>
+
+      {/* Charts — growth, costs & profit month by month. Tap a month to view it. */}
+      {chartRows.length > 0 && (
+        <div className="bg-white rounded-2xl border border-stone-200/70 p-4 space-y-3">
+          <div className="flex items-center justify-between">
+            <p className="text-xs font-semibold uppercase tracking-wide text-warm-grey">Month by month</p>
+            <div className="flex gap-1">
+              {([6, 12] as const).map((n) => (
+                <button key={n} onClick={() => setChartSpan(n)}
+                  className={`text-[11px] font-semibold rounded-full px-2.5 py-0.5 border ${chartSpan === n ? 'bg-charcoal text-white border-charcoal' : 'bg-white text-charcoal border-stone-200'}`}>
+                  {n} mo
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <div className="flex items-baseline justify-between gap-2">
+              <p className="text-sm font-semibold text-charcoal">Revenue, costs &amp; profit</p>
+              {focusRow && (() => {
+                const c = change(focusRow.revenue, prevRow?.revenue)
+                return (
+                  <p className="text-[11px] text-warm-grey text-right">
+                    {shortMonth(focusRow.k)} {money2(focusRow.revenue)}
+                    {c && <span className={`ml-1 font-semibold ${c.up ? 'text-emerald-700' : 'text-red-600'}`}>{c.up ? '▲' : '▼'} {Math.abs(c.pct)}%</span>}
+                  </p>
+                )
+              })()}
+            </div>
+            <p className="text-[11px] text-stone-400 mb-1">Full bar = revenue. It splits into what it cost and what you kept.</p>
+            <MonthBars rows={chartRows} mode="stack" money selected={period === 'month' ? selMonth : ''} onPick={pickMonth}
+              series={[
+                { key: 'cost', label: 'Job costs', color: C_COST, value: (r) => r.jobCost },
+                { key: 'ads', label: 'Ads & overhead', color: C_ADS, value: (r) => r.adsOver },
+                { key: 'profit', label: 'Profit', color: C_PROFIT, value: (r) => r.profit },
+              ]} />
+            <Legend items={[{ label: 'Job costs', color: C_COST }, { label: 'Ads & overhead', color: C_ADS }, { label: 'Profit', color: C_PROFIT }]} />
+            {focusRow && (
+              <div className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 rounded-lg bg-off-white px-3 py-2 text-[12px] tabular-nums">
+                <span className="col-span-2 text-[11px] font-semibold uppercase tracking-wide text-warm-grey">{monthLabel(focusRow.k)}</span>
+                <span className="text-warm-grey">Revenue</span><span className="text-right font-semibold text-charcoal">{money2(focusRow.revenue)}</span>
+                <span className="text-warm-grey">Job costs</span><span className="text-right text-charcoal">− {money2(focusRow.jobCost)}</span>
+                <span className="text-warm-grey">Ads &amp; overhead</span><span className="text-right text-charcoal">− {money2(focusRow.adsOver)}</span>
+                <span className="text-warm-grey">{focusRow.profit < 0 ? 'Loss' : 'Profit'}</span>
+                <span className={`text-right font-semibold ${focusRow.profit < 0 ? 'text-red-600' : 'text-emerald-700'}`}>{money2(focusRow.profit)}</span>
+              </div>
+            )}
+          </div>
+
+          <div className="pt-2 border-t border-stone-100">
+            <div className="flex items-baseline justify-between gap-2">
+              <p className="text-sm font-semibold text-charcoal">Leads &amp; jobs</p>
+              {focusRow && (() => {
+                const c = change(focusRow.leads, prevRow?.leads)
+                return (
+                  <p className="text-[11px] text-warm-grey text-right">
+                    {shortMonth(focusRow.k)} {focusRow.leads} leads · {focusRow.jobs} jobs
+                    {c && <span className={`ml-1 font-semibold ${c.up ? 'text-emerald-700' : 'text-red-600'}`}>{c.up ? '▲' : '▼'} {Math.abs(c.pct)}%</span>}
+                  </p>
+                )
+              })()}
+            </div>
+            <MonthBars rows={chartRows} mode="group" money={false} selected={period === 'month' ? selMonth : ''} onPick={pickMonth}
+              series={[
+                { key: 'leads', label: 'Leads', color: C_COST, value: (r) => r.leads },
+                { key: 'jobs', label: 'Jobs won', color: C_PROFIT, value: (r) => r.jobs },
+              ]} />
+            <Legend items={[{ label: 'Leads', color: C_COST }, { label: 'Jobs won', color: C_PROFIT }]} />
+          </div>
+          <p className="text-[11px] text-stone-400">Tap any month on a chart to see that month&apos;s numbers below.</p>
+        </div>
+      )}
 
       {/* Scorecard — ratios vs targets */}
       <div className="bg-white rounded-2xl border border-stone-200/70 p-4">
@@ -2580,13 +2797,13 @@ function ReportsView({ leads, onOpen, onPay }: { leads: Lead[]; onOpen: (l: Lead
             </span>
           </div>
         )}
-        <p className="text-[11px] text-stone-400 mt-2">{editTargets ? 'Set your targets & overhead — saved automatically.' : `Showing ${period === 'all' ? 'all time' : 'this month'}.`}</p>
+        <p className="text-[11px] text-stone-400 mt-2">{editTargets ? 'Set your targets & overhead — saved automatically.' : `Showing ${periodName}.`}</p>
       </div>
 
       {/* Ad spend */}
       <div className="bg-white rounded-2xl border border-stone-200/70 p-4">
         <div className="flex items-center justify-between mb-1">
-          <p className="text-xs font-semibold uppercase tracking-wide text-warm-grey">Ad spend · {period === 'all' ? 'all time' : 'this month'}</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-warm-grey">Ad spend · {periodName}</p>
           <p className="font-playfair text-lg text-charcoal">{money2(adStats.spend)}</p>
         </div>
         <div className="grid grid-cols-3 gap-2 mt-2">
@@ -2618,13 +2835,13 @@ function ReportsView({ leads, onOpen, onPay }: { leads: Lead[]; onOpen: (l: Lead
         ) : (
           <>
             <label className="block text-xs text-warm-grey mt-3">
-              {monthLabel(thisMonth)} ad spend
+              {monthLabel(adMonth)} ad spend
               <div className="flex items-center gap-1 mt-1">
                 <span className="text-sm text-warm-grey">$</span>
                 <input
                   type="number" inputMode="decimal" placeholder="0.00"
-                  value={monthsCfg[thisMonth]?.adSpend ?? ''}
-                  onChange={(e) => setMonthCfg(thisMonth, 'adSpend', Number(e.target.value) || 0)}
+                  value={monthsCfg[adMonth]?.adSpend ?? ''}
+                  onChange={(e) => setMonthCfg(adMonth, 'adSpend', Number(e.target.value) || 0)}
                   className="w-full text-sm border border-stone-200 rounded px-2 py-1.5"
                 />
               </div>
@@ -2640,7 +2857,7 @@ function ReportsView({ leads, onOpen, onPay }: { leads: Lead[]; onOpen: (l: Lead
       {/* Collected */}
       <div className="bg-white rounded-2xl border border-stone-200/70 p-4">
         <div className="flex items-center justify-between mb-2">
-          <p className="text-xs font-semibold uppercase tracking-wide text-warm-grey">Collected · {period === 'all' ? 'all time' : 'this month'}</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-warm-grey">Collected · {periodName}</p>
           <p className="font-playfair text-lg text-emerald-700">{money2(collected.total)}</p>
         </div>
         {collected.rows.length === 0 ? (
@@ -2691,11 +2908,11 @@ function ReportsView({ leads, onOpen, onPay }: { leads: Lead[]; onOpen: (l: Lead
       {/* Job costs — value vs material + install, per job */}
       <div className="bg-white rounded-2xl border border-stone-200/70 p-4">
         <div className="flex items-center justify-between mb-2">
-          <p className="text-xs font-semibold uppercase tracking-wide text-warm-grey">Job costs · {period === 'all' ? 'all time' : 'this month'}</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-warm-grey">Job costs · {periodName}</p>
           <p className="font-playfair text-lg text-charcoal">{money2(jobCosts.cost)}</p>
         </div>
         {jobCosts.rows.length === 0 ? (
-          <p className="text-warm-grey text-sm">{period === 'all' ? 'No jobs yet.' : 'No jobs yet this month.'}</p>
+          <p className="text-warm-grey text-sm">{period === 'all' ? 'No jobs yet.' : `No jobs in ${periodName}.`}</p>
         ) : (
           <>
             <div className="grid grid-cols-3 gap-2 mb-2">
