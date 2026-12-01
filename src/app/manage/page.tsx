@@ -2298,8 +2298,8 @@ function PaymentDialog({ lead, onClose, onRecorded }: { lead: Lead; onClose: () 
 // --- Money charts -----------------------------------------------------------
 // Hand-drawn SVG (no chart library). Colours checked for colour-blind safety
 // and 3:1 contrast on white with the dataviz validator.
-const C_COST = '#A8893E' // job costs (gold-dark)
-const C_ADS = '#3B63B5' // ads & overhead
+const C_REV = '#A8893E' // revenue / leads (gold-dark)
+const C_COSTS = '#3B63B5' // all costs
 const C_PROFIT = '#1E8A5A' // profit / jobs
 type MonthRow = { k: string; leads: number; jobs: number; revenue: number; jobCost: number; adsOver: number; profit: number }
 type BarSeries = { key: string; label: string; color: string; value: (r: MonthRow) => number }
@@ -2316,65 +2316,55 @@ function niceMax(v: number) {
   const n = v / p
   return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p
 }
-const axisMoney = (n: number) => (n >= 1000 ? `$${+(n / 1000).toFixed(1)}k` : `$${Math.round(n)}`)
-// Rect with only the top corners rounded (data end), flat on the baseline.
-const topRounded = (x: number, y: number, w: number, h: number, r: number) => {
-  const rr = Math.min(r, w / 2, h)
-  return `M${x},${y + h}V${y + rr}Q${x},${y} ${x + rr},${y}H${x + w - rr}Q${x + w},${y} ${x + w},${y + rr}V${y + h}Z`
+const axisMoney = (n: number) => {
+  const a = Math.abs(n)
+  return `${n < 0 ? '−' : ''}$${a >= 1000 ? +(a / 1000).toFixed(1) + 'k' : Math.round(a)}`
 }
 
-function MonthBars({ rows, series, mode, selected, onPick, money }: {
-  rows: MonthRow[]; series: BarSeries[]; mode: 'stack' | 'group'; selected: string; onPick: (k: string) => void; money: boolean
+// Line chart, one line per series, one point per month. Handles negative
+// values (a loss month) by extending the axis below $0.
+function MonthLines({ rows, series, selected, onPick, money }: {
+  rows: MonthRow[]; series: BarSeries[]; selected: string; onPick: (k: string) => void; money: boolean
 }) {
-  const W = 340, H = 170, L = 38, R = 4, T = 8, B = 22
+  const W = 340, H = 170, L = 40, R = 10, T = 10, B = 22
   const pw = W - L - R, ph = H - T - B
-  const totals = rows.map((r) => (mode === 'stack' ? series.reduce((s, x) => s + Math.max(0, x.value(r)), 0) : Math.max(...series.map((x) => x.value(r)))))
-  let max = niceMax(Math.max(0, ...totals))
-  if (!money) max = Math.max(2, Math.ceil(Math.max(0, ...totals) / 2) * 2) // whole-number ticks for counts
-  const y = (v: number) => T + ph - (v / max) * ph
+  const vals = rows.flatMap((r) => series.map((s) => s.value(r)))
+  const hi = Math.max(0, ...vals), lo = Math.min(0, ...vals)
+  let max = niceMax(hi)
+  if (!money) max = Math.max(2, Math.ceil(hi / 2) * 2) // whole-number ticks for counts
+  const min = lo < 0 ? -niceMax(-lo) : 0
+  const y = (v: number) => T + ph - ((v - min) / (max - min)) * ph
   const slot = pw / Math.max(1, rows.length)
-  const ticks = [0, max / 2, max]
+  const x = (i: number) => L + i * slot + slot / 2
+  // Skip the below-$0 tick when it would sit on top of the $0 label.
+  const ticks = Array.from(new Set([...(y(min) - y(0) >= 14 ? [min] : []), 0, max / 2, max]))
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto select-none" role="img" aria-label="Monthly chart">
       {ticks.map((t) => (
         <g key={t}>
-          <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke="#E7E5E4" strokeWidth={1} />
-          <text x={L - 5} y={y(t) + 3.5} textAnchor="end" fontSize={9.5} fill="#8A8A8A">{money ? axisMoney(t) : Math.round(t)}</text>
+          <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke={t === 0 ? '#D6D3D1' : '#EFEDEA'} strokeWidth={1} />
+          <text x={L - 6} y={y(t) + 3.5} textAnchor="end" fontSize={9.5} fill="#8A8A8A">{money ? axisMoney(t) : Math.round(t)}</text>
         </g>
       ))}
+      {rows.map((r, i) =>
+        r.k === selected ? <rect key={r.k} x={L + i * slot + 1} y={T - 4} width={slot - 2} height={ph + 8} rx={6} fill="#F5F0E3" /> : null
+      )}
+      {series.map((s) => (
+        <polyline key={s.key} points={rows.map((r, i) => `${x(i)},${y(s.value(r))}`).join(' ')}
+          fill="none" stroke={s.color} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
+      ))}
+      {series.map((s) =>
+        rows.map((r, i) => {
+          const sel = r.k === selected
+          return <circle key={s.key + r.k} cx={x(i)} cy={y(s.value(r))} r={sel ? 4.5 : 3} fill={s.color} stroke="#fff" strokeWidth={2} />
+        })
+      )}
       {rows.map((r, i) => {
-        const x0 = L + i * slot
         const sel = r.k === selected
-        let bars: JSX.Element[] = []
-        if (mode === 'stack') {
-          const bw = Math.min(26, slot * 0.62)
-          const bx = x0 + (slot - bw) / 2
-          const segs = series.map((s) => ({ s, v: Math.max(0, s.value(r)) })).filter((x) => x.v > 0)
-          let base = 0
-          bars = segs.map(({ s, v }, j) => {
-            const top = j === segs.length - 1
-            const yTop = y(base + v), yBot = y(base)
-            base += v
-            const h = Math.max(0, yBot - yTop - (j > 0 ? 2 : 0)) // 2px surface gap between segments
-            return top
-              ? <path key={s.key} d={topRounded(bx, yTop, bw, h, 4)} fill={s.color} />
-              : <rect key={s.key} x={bx} y={yTop} width={bw} height={h} fill={s.color} />
-          })
-        } else {
-          const bw = Math.min(11, (slot * 0.72 - 2) / series.length)
-          const gx = x0 + (slot - (bw * series.length + 2 * (series.length - 1))) / 2
-          bars = series.map((s, j) => {
-            const v = Math.max(0, s.value(r))
-            const h = y(0) - y(v)
-            return v > 0 ? <path key={s.key} d={topRounded(gx + j * (bw + 2), y(v), bw, h, 3)} fill={s.color} /> : <g key={s.key} />
-          })
-        }
         return (
           <g key={r.k} onClick={() => onPick(r.k)} style={{ cursor: 'pointer' }}>
-            {sel && <rect x={x0 + 1} y={T} width={slot - 2} height={ph} rx={6} fill="#F5F0E3" />}
-            {bars}
-            <text x={x0 + slot / 2} y={H - 7} textAnchor="middle" fontSize={10} fontWeight={sel ? 700 : 400} fill={sel ? '#1C1C1C' : '#8A8A8A'}>{shortMonth(r.k)}</text>
-            <rect x={x0} y={0} width={slot} height={H} fill="transparent" />
+            <text x={x(i)} y={H - 6} textAnchor="middle" fontSize={rows.length > 8 ? 9 : 10} fontWeight={sel ? 700 : 400} fill={sel ? '#1C1C1C' : '#8A8A8A'}>{shortMonth(r.k)}</text>
+            <rect x={L + i * slot} y={0} width={slot} height={H} fill="transparent" />
           </g>
         )
       })}
@@ -2692,14 +2682,14 @@ function ReportsView({ leads, onOpen, onPay }: { leads: Lead[]; onOpen: (l: Lead
                 )
               })()}
             </div>
-            <p className="text-[11px] text-stone-400 mb-1">Full bar = revenue. It splits into what it cost and what you kept.</p>
-            <MonthBars rows={chartRows} mode="stack" money selected={period === 'month' ? selMonth : ''} onPick={pickMonth}
+            <p className="text-[11px] text-stone-400 mb-1">Costs = job costs + ads + overhead. Profit = revenue − costs.</p>
+            <MonthLines rows={chartRows} money selected={period === 'month' ? selMonth : ''} onPick={pickMonth}
               series={[
-                { key: 'cost', label: 'Job costs', color: C_COST, value: (r) => r.jobCost },
-                { key: 'ads', label: 'Ads & overhead', color: C_ADS, value: (r) => r.adsOver },
+                { key: 'rev', label: 'Revenue', color: C_REV, value: (r) => r.revenue },
+                { key: 'costs', label: 'Costs', color: C_COSTS, value: (r) => r.jobCost + r.adsOver },
                 { key: 'profit', label: 'Profit', color: C_PROFIT, value: (r) => r.profit },
               ]} />
-            <Legend items={[{ label: 'Job costs', color: C_COST }, { label: 'Ads & overhead', color: C_ADS }, { label: 'Profit', color: C_PROFIT }]} />
+            <Legend items={[{ label: 'Revenue', color: C_REV }, { label: 'Costs', color: C_COSTS }, { label: 'Profit', color: C_PROFIT }]} />
             {focusRow && (
               <div className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 rounded-lg bg-off-white px-3 py-2 text-[12px] tabular-nums">
                 <span className="col-span-2 text-[11px] font-semibold uppercase tracking-wide text-warm-grey">{monthLabel(focusRow.k)}</span>
@@ -2725,12 +2715,12 @@ function ReportsView({ leads, onOpen, onPay }: { leads: Lead[]; onOpen: (l: Lead
                 )
               })()}
             </div>
-            <MonthBars rows={chartRows} mode="group" money={false} selected={period === 'month' ? selMonth : ''} onPick={pickMonth}
+            <MonthLines rows={chartRows} money={false} selected={period === 'month' ? selMonth : ''} onPick={pickMonth}
               series={[
-                { key: 'leads', label: 'Leads', color: C_COST, value: (r) => r.leads },
+                { key: 'leads', label: 'Leads', color: C_REV, value: (r) => r.leads },
                 { key: 'jobs', label: 'Jobs won', color: C_PROFIT, value: (r) => r.jobs },
               ]} />
-            <Legend items={[{ label: 'Leads', color: C_COST }, { label: 'Jobs won', color: C_PROFIT }]} />
+            <Legend items={[{ label: 'Leads', color: C_REV }, { label: 'Jobs won', color: C_PROFIT }]} />
           </div>
           <p className="text-[11px] text-stone-400">Tap any month on a chart to see that month&apos;s numbers below.</p>
         </div>
