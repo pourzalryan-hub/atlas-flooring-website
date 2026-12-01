@@ -822,6 +822,72 @@ export const articles: BlogArticle[] = [
 <p>Call <a href="tel:4165333366">(416) 533-3366</a> or <a href="/contact">book your free consultation online</a>.</p>
 `,
   },
+  {
+    slug: "best-carpet-underpad-guide",
+    title: "Carpet Underpad Guide: Which Carpet Pad Is Best for Your Home?",
+    description:
+      "What carpet underpad is best? A plain-English Toronto guide to pad density, thickness and memory foam — and which underpad suits bedrooms, stairs, basements and condos.",
+    category: "Carpet",
+    excerpt:
+      "The underpad is the part of your carpet you never see — and one of the biggest factors in how it feels and how long it lasts. Here's how to choose the right one for each room.",
+    date: "2026-12-01",
+    image: "/images/carpet-cut-pile.jpg",
+    body: `
+<p>When people shop for carpet, almost all the attention goes to colour, texture and fibre. The underpad — the cushion that sits between the carpet and the subfloor — barely gets a thought. That's a mistake, because the pad has a huge effect on how soft your carpet feels, how quiet and warm the room is, and, most importantly, how long the carpet lasts. At <a href="/about">Atlas Rug &amp; Design Centre</a> we've been installing <a href="/carpet">carpet and broadloom</a> in Toronto homes since 1959, and choosing the right underpad is part of every job we quote. Here's what you need to know.</p>
+
+<h2>What Does Carpet Underpad Actually Do?</h2>
+<p>Every time someone walks across a carpet, the fibres get pushed down and flexed. A good underpad absorbs much of that impact, so the carpet's fibres and backing don't take the full force. That's why a quality pad can add years to a carpet's life. It also:</p>
+<ul>
+<li><strong>Adds comfort</strong> — the cushioned, springy feel underfoot comes largely from the pad.</li>
+<li><strong>Reduces noise</strong> — it softens footsteps and helps stop sound travelling to the rooms below, which matters in semis, townhouses and condos.</li>
+<li><strong>Adds warmth</strong> — an extra layer of insulation over a cold subfloor, especially welcome in Toronto basements in January.</li>
+<li><strong>Smooths the floor</strong> — it hides small imperfections in the subfloor so they don't show through the carpet.</li>
+</ul>
+
+<h2>The Two Numbers That Matter: Density and Thickness</h2>
+<p>Most underpad is described by two specs, and it's easy to assume thicker is always better. It isn't.</p>
+
+<h3>Density (measured in pounds)</h3>
+<p>Density tells you how much material is packed into the pad — you'll see it written as 6lb, 8lb, 10lb and so on. A <strong>higher density means a firmer, more supportive pad</strong> that holds up better under traffic and protects the carpet longer. Low-density pad feels soft at first but compresses quickly, and once it bottoms out, the carpet above starts to wear faster.</p>
+
+<h3>Thickness</h3>
+<p>Thickness affects how plush the carpet feels. A thicker pad feels more cushioned, but too much thickness can be a problem: the carpet can flex too much with every step, which strains the backing, loosens the stretch over time, and can lead to wrinkles or ripples. It also matters on stairs, where a thick, soft pad makes the carpet move around the nose of each step.</p>
+<p>The sweet spot is a pad that's <strong>dense enough to support the carpet</strong> and <strong>thick enough to feel comfortable</strong> — matched to the room and the type of carpet.</p>
+
+<h2>The Main Types of Underpad We Use</h2>
+<p>We keep things simple with three tiers, each suited to different rooms:</p>
+<ul>
+<li><strong>Standard 8lb (about ¼" / 6mm)</strong> — good cushion and cost-effective. A sensible choice for low-traffic bedrooms and rental suites.</li>
+<li><strong>Premium 10lb (about ⅜" / 10mm)</strong> — noticeably more comfortable and supportive, and our go-to for living rooms, hallways and stairs, where it helps the carpet last longer.</li>
+<li><strong>Memory foam (about ½" / 12mm)</strong> — the most luxurious feel underfoot. Wonderful in a master bedroom or home theatre where comfort is the priority and traffic is lighter.</li>
+</ul>
+<p>You'll also hear the term "rebond" — pad made from recycled foam pieces bonded together. It's the most common type of carpet underpad in North America and offers a good balance of support, comfort and value. We'll tell you exactly which pad is in your quote.</p>
+
+<h2>Which Underpad for Which Room?</h2>
+<ul>
+<li><strong>Bedrooms</strong> — comfort comes first. A standard pad works well in guest rooms and kids' rooms; memory foam turns a master bedroom into something special.</li>
+<li><strong>Living and family rooms</strong> — these see daily traffic, so a premium, higher-density pad is worth it. It keeps the carpet looking good longer in the areas everyone walks through.</li>
+<li><strong>Hallways</strong> — high traffic in a narrow path. Go firm and supportive rather than extra-thick.</li>
+<li><strong>Stairs</strong> — the hardest-working carpet in the house. A dense, firm pad keeps the carpet tight around each step and helps prevent premature wear on the noses. Very soft or very thick pads are a poor choice here. See our <a href="/stair-runners">stair runners and stair carpet</a> page for more.</li>
+<li><strong>Basements</strong> — warmth and moisture are the concerns. Concrete is cold, so a good pad makes a big difference to comfort, and we'll talk about moisture protection if your basement has any history of dampness. Our guide to <a href="/blog/best-flooring-basements">the best flooring for Toronto basements</a> covers this in more detail.</li>
+<li><strong>Condos</strong> — sound transmission matters, and many buildings have rules about flooring and acoustic underlay. Check your condo's requirements before you choose; we're happy to help you work through them.</li>
+</ul>
+
+<h2>Matching the Pad to the Carpet</h2>
+<p>The type of carpet matters too. Cut-pile carpets like plush, Saxony, textured and frieze generally pair well with a standard or premium cushioned pad. <strong>Loop carpets, including Berber</strong>, usually need a thinner, firmer pad — too much cushion lets the loops flex excessively, which can stress the backing and cause the carpet to wear or ripple sooner. Not sure what kind of carpet you're looking at? Our guide to <a href="/blog/types-of-carpet-toronto">carpet types, piles and fibres</a> explains the differences.</p>
+<p>It's also worth knowing that some carpet manufacturers specify minimum underpad requirements as part of their warranty. We take those into account when we recommend a pad.</p>
+
+<h2>Should You Reuse Your Old Underpad?</h2>
+<p>Almost never. Old pad has already compressed and lost much of its support, and it can hold dust, allergens and odours. Putting new carpet over worn-out pad is like putting new tires on a car with worn suspension — the new carpet won't feel right and won't last as long as it should. Removing and disposing of your old carpet and underpad is included in our standard installation quotes, so there's no reason to keep it.</p>
+
+<h2>How Much Does Underpad Add to the Cost?</h2>
+<p>Underpad is a small part of the total price of a carpet job compared with the carpet itself, and moving up from a standard to a premium pad is usually a modest step for a real gain in comfort and carpet life. Your exact cost depends on the pad you choose and the size of the area. For a fuller picture of carpet pricing, see <a href="/blog/carpet-installation-cost-toronto">how much new carpet costs in Toronto</a>, and for an exact number, book a free measure — every quote we give lists the carpet, underpad and installation clearly.</p>
+
+<h2>Feel the Difference for Yourself</h2>
+<p>Underpad is easier to understand in person than on a spec sheet. Visit our Bathurst Street showroom and ask us to show you the options, or <a href="/contact">book a free in-home measure</a> and we'll recommend the right carpet and underpad for each room in your home, then leave you with a clear written quote. We serve homeowners across <a href="/locations/toronto">Toronto</a> and the GTA.</p>
+<p>Call <a href="tel:4165333366">(416) 533-3366</a> or <a href="/contact">book your free in-home measure online</a>.</p>
+`,
+  },
 ];
 
 export function getArticle(slug: string): BlogArticle | undefined {

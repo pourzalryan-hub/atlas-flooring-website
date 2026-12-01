@@ -46,3 +46,15 @@ Never repeat a topic or target keyword listed here or already in `src/lib/blog.t
 - **Target keyword:** what size area rug for living room
 - **Category:** Area Rugs. A secondary topic to keep the mix at about 2 of every 3 posts on carpet or stair runners.
 - **Technical fixes:** none (not the first run of the month).
+
+### 2026-12-01
+- **Post:** Carpet Underpad Guide: Which Carpet Pad Is Best for Your Home?
+- **Slug:** `best-carpet-underpad-guide`
+- **Target keyword:** best carpet underpad (also: carpet pad, which underpad for stairs)
+- **Technical check (first run of December):**
+  - All public pages have titles/meta descriptions (via page or layout metadata).
+  - 394 internal links scanned, 0 broken.
+  - No `<Image>`/`<img>` missing alt text.
+  - Sitemap covers every public route. `/review` is left out on purpose because it's `noindex`.
+  - All blog titles are 70 characters or fewer, and all blog descriptions are 70–170 characters.
+  - No fixes needed.
