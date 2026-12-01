@@ -2385,6 +2385,23 @@ function ReportsView({ leads, onOpen, onPay }: { leads: Lead[]; onOpen: (l: Lead
     return { rows, total: rows.reduce((s, x) => s + x.amt, 0) }
   }, [leads])
 
+  // Job costs (period): every won job with its value, material + install cost
+  // and what's left over. Jobs with no cost entered are flagged so they get filled in.
+  const jobCosts = useMemo(() => {
+    const rows = scoped
+      .filter((l) => WON.includes(normalize(l.status)))
+      .map((l) => {
+        const value = num(l.value)
+        const cost = num(l.material) + num(l.install)
+        return { l, value, cost, profit: value - cost, missing: cost <= 0 }
+      })
+      .sort((a, b) => Number(a.missing) - Number(b.missing) || b.value - a.value)
+    const priced = rows.filter((r) => !r.missing)
+    const value = priced.reduce((s, r) => s + r.value, 0)
+    const cost = priced.reduce((s, r) => s + r.cost, 0)
+    return { rows, value, cost, profit: value - cost, missing: rows.length - priced.length }
+  }, [scoped])
+
   const stats = useMemo(() => {
     const won = scoped.filter((l) => WON.includes(normalize(l.status)))
     const lost = scoped.filter((l) => normalize(l.status) === 'Lost').length
@@ -2669,6 +2686,59 @@ function ReportsView({ leads, onOpen, onPay }: { leads: Lead[]; onOpen: (l: Lead
           </div>
         )}
         {owed.rows.length > 0 && <p className="text-[11px] text-stone-400 mt-2">Tap a name to open the lead, or <span className="text-gold font-semibold">Record</span> to log a payment.</p>}
+      </div>
+
+      {/* Job costs — value vs material + install, per job */}
+      <div className="bg-white rounded-2xl border border-stone-200/70 p-4">
+        <div className="flex items-center justify-between mb-2">
+          <p className="text-xs font-semibold uppercase tracking-wide text-warm-grey">Job costs · {period === 'all' ? 'all time' : 'this month'}</p>
+          <p className="font-playfair text-lg text-charcoal">{money2(jobCosts.cost)}</p>
+        </div>
+        {jobCosts.rows.length === 0 ? (
+          <p className="text-warm-grey text-sm">{period === 'all' ? 'No jobs yet.' : 'No jobs yet this month.'}</p>
+        ) : (
+          <>
+            <div className="grid grid-cols-3 gap-2 mb-2">
+              <div className="rounded-lg bg-off-white p-2 text-center">
+                <p className="text-sm font-semibold text-charcoal tabular-nums">{money2(jobCosts.value)}</p>
+                <p className="text-[11px] text-warm-grey">job value</p>
+              </div>
+              <div className="rounded-lg bg-off-white p-2 text-center">
+                <p className="text-sm font-semibold text-charcoal tabular-nums">{money2(jobCosts.cost)}</p>
+                <p className="text-[11px] text-warm-grey">costs</p>
+              </div>
+              <div className="rounded-lg bg-emerald-50 p-2 text-center">
+                <p className="text-sm font-semibold text-emerald-700 tabular-nums">{money2(jobCosts.profit)}</p>
+                <p className="text-[11px] text-emerald-700/80">profit{jobCosts.value ? ` · ${Math.round((jobCosts.profit / jobCosts.value) * 100)}%` : ''}</p>
+              </div>
+            </div>
+            <div className="divide-y divide-stone-100">
+              {jobCosts.rows.map((r) => (
+                <button key={r.l.row} onClick={() => onOpen(r.l)} className="w-full flex items-center justify-between gap-2 py-2 text-left hover:bg-off-white rounded">
+                  <span className="min-w-0">
+                    <span className="block text-sm text-charcoal truncate">{r.l.name || '(no name)'}</span>
+                    <span className="block text-[11px] text-warm-grey tabular-nums">
+                      Value {money2(r.value)}
+                      {!r.missing && <> · Material {money2(num(r.l.material))} · Install {money2(num(r.l.install))}</>}
+                    </span>
+                  </span>
+                  {r.missing ? (
+                    <span className="shrink-0 text-[11px] font-semibold rounded-full px-2 py-0.5 bg-amber-50 text-amber-700">Add cost</span>
+                  ) : (
+                    <span className="shrink-0 text-right">
+                      <span className="block text-sm font-semibold text-emerald-700 tabular-nums">{money2(r.profit)}</span>
+                      <span className="block text-[11px] text-warm-grey tabular-nums">cost {money2(r.cost)}</span>
+                    </span>
+                  )}
+                </button>
+              ))}
+            </div>
+            <p className="text-[11px] text-stone-400 mt-2">
+              {jobCosts.missing > 0 ? `${jobCosts.missing} job${jobCosts.missing === 1 ? ' has' : 's have'} no cost yet (not counted in the totals). ` : ''}
+              Tap a job to enter its material &amp; install cost.
+            </p>
+          </>
+        )}
       </div>
 
       <GroupTable title="By product" col="Product" rows={byProduct} />
