@@ -909,6 +909,22 @@ export default function ManagePage() {
         </>
         )}
 
+        {/* Backup — your own copy of everything, outside the website */}
+        <div className="mt-8 rounded-2xl border border-stone-200/70 bg-white p-4">
+          <p className={sectionLabel}>Backup</p>
+          <p className="text-xs text-warm-grey mt-1 mb-3">Download a copy of every lead. A backup is also emailed to you every night.</p>
+          <div className="flex flex-wrap gap-2">
+            <a href="/manage/api/export?format=csv" download
+              className="inline-flex items-center gap-1.5 rounded-full bg-charcoal text-white text-sm font-semibold px-4 py-2 hover:bg-black">
+              <Icon name="doc" className="w-4 h-4" /> Spreadsheet (Excel)
+            </a>
+            <a href="/manage/api/export?format=json" download
+              className="inline-flex items-center gap-1.5 rounded-full border border-stone-300 text-charcoal text-sm font-semibold px-4 py-2 hover:border-gold">
+              Full backup file
+            </a>
+          </div>
+        </div>
+
         <div className="text-center pt-6 pb-2">
           <button onClick={logout} className="text-xs text-warm-grey underline hover:text-charcoal">
             Log out

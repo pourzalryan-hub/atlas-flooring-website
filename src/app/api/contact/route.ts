@@ -72,7 +72,7 @@ export async function POST(req: Request) {
   const fromEmail = process.env.LEADS_FROM_EMAIL || "Atlas Rug & Design Centre <onboarding@resend.dev>";
   const notifyEmail = process.env.LEADS_NOTIFY_EMAIL || "info@atlasrugflooring.com";
 
-  if (!apiKey) {
+  if (!apiKey && !dbConfigured()) {
     return NextResponse.json(
       { ok: false, error: "Email is not configured. Please call us at (416) 533-3366." },
       { status: 500 }
@@ -138,24 +138,9 @@ Atlas Rug & Design Centre`;
       minute: "2-digit",
     }).format(new Date());
 
-    const notify = await sendEmail(apiKey, {
-      from: `🔔 New Lead · ${stamp} <${emailAddress(fromEmail)}>`,
-      to: [notifyEmail],
-      reply_to: notifyEmail,
-      subject: `🔔 New lead: ${name}${product ? ` (${product})` : ""}`,
-      html: notifyHtml,
-    });
-
-    if (!notify.ok) {
-      const detail = await notify.text();
-      return NextResponse.json(
-        { ok: false, error: "Could not send your request. Please call us at (416) 533-3366.", detail },
-        { status: 502 }
-      );
-    }
-
-    // Capture the lead into the database (the CRM's single source of truth).
-    // Non-fatal: the lead already emailed through, so never fail the form here.
+    // 1) Save the lead FIRST, so an email hiccup (outage, sending limit, bad
+    //    key) can never lose a customer. The Lead Manager is the source of truth.
+    let saved = false;
     if (dbConfigured()) {
       try {
         const date = new Intl.DateTimeFormat("en-CA", {
@@ -165,9 +150,34 @@ Atlas Rug & Design Centre`;
           day: "2-digit",
         }).format(new Date());
         await insertLead({ name, email, phone, address, product, notes: message, source, status: "New", date });
-      } catch {
-        // Don't fail the form over the database write.
+        saved = true;
+      } catch (err) {
+        console.error("contact: could not save lead", err);
       }
+    }
+
+    // 2) Alert email to the store. If it fails but the lead was saved, still
+    //    tell the customer it worked — the lead is in the Lead Manager.
+    if (!apiKey) return NextResponse.json({ ok: true });
+    const notify = await sendEmail(apiKey, {
+      from: `🔔 New Lead · ${stamp} <${emailAddress(fromEmail)}>`,
+      to: [notifyEmail],
+      reply_to: notifyEmail,
+      subject: `🔔 New lead: ${name}${product ? ` (${product})` : ""}`,
+      html: notifyHtml,
+    }).catch((err) => {
+      console.error("contact: alert email unreachable", err);
+      return null;
+    });
+
+    if (!notify || !notify.ok) {
+      const detail = notify ? await notify.text() : "email service unreachable";
+      console.error("contact: alert email failed", notify?.status ?? "unreachable", detail.slice(0, 300));
+      if (saved) return NextResponse.json({ ok: true });
+      return NextResponse.json(
+        { ok: false, error: "Could not send your request. Please call us at (416) 533-3366.", detail },
+        { status: 502 }
+      );
     }
 
     // Auto-reply to the customer — best effort (don't fail the form if this hiccups)
