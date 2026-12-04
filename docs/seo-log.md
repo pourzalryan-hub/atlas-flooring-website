@@ -58,3 +58,9 @@ Never repeat a topic or target keyword listed here or already in `src/lib/blog.t
   - Sitemap covers every public route. `/review` is left out on purpose because it's `noindex`.
   - All blog titles are 70 characters or fewer, and all blog descriptions are 70–170 characters.
   - No fixes needed.
+
+### 2026-12-04
+- **Post:** Waterfall vs Hollywood Stair Runner: Which Installation Style Is Best?
+- **Slug:** `waterfall-vs-hollywood-stair-runner`
+- **Target keyword:** waterfall vs hollywood stair runner (also: stair runner installation styles, wrapped stair runner)
+- **Technical fixes:** none (monthly check done 2026-12-01).

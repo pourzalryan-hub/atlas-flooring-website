@@ -888,6 +888,80 @@ export const articles: BlogArticle[] = [
 <p>Call <a href="tel:4165333366">(416) 533-3366</a> or <a href="/contact">book your free in-home measure online</a>.</p>
 `,
   },
+  {
+    slug: "waterfall-vs-hollywood-stair-runner",
+    title: "Waterfall vs Hollywood Stair Runner: Which Installation Style Is Best?",
+    description:
+      "Waterfall or Hollywood (wrapped)? How the two stair runner installation styles differ in look, cost and wear — plus stair rods — and which suits your Toronto staircase.",
+    category: "Stair Runners",
+    excerpt:
+      "Two runners can use the exact same carpet and look completely different on the stairs — because of how they're installed. Here's the difference between waterfall and Hollywood, and how to choose.",
+    date: "2026-12-04",
+    image: "/images/project-stair-runner-annex.jpg",
+    body: `
+<p>Once you've picked the carpet for your stair runner, there's one more decision that has a surprisingly big effect on the finished look: <strong>how it's installed</strong>. The same runner can look crisp and modern or tailored and traditional depending on whether it's done "waterfall" or "Hollywood" style. At <a href="/about">Atlas Rug &amp; Design Centre</a> we've been installing <a href="/stair-runners">stair runners</a> on Toronto staircases since 1959, and we install both styles. Here's how they differ and how to decide.</p>
+
+<h2>First, a Quick Bit of Stair Vocabulary</h2>
+<p>To understand the two styles, it helps to know three words:</p>
+<ul>
+<li><strong>Tread</strong> — the flat part of the step you stand on.</li>
+<li><strong>Riser</strong> — the vertical face between one tread and the next.</li>
+<li><strong>Nose (or nosing)</strong> — the rounded front edge of the tread that sticks out slightly over the riser below.</li>
+</ul>
+<p>The difference between waterfall and Hollywood is all about what the runner does at the nose.</p>
+
+<h2>Waterfall Installation</h2>
+<p>With a waterfall install, the runner goes over the nose of each tread and then drops straight down to the bottom of the riser, leaving a small pocket of space between the carpet and the riser just under the nose. The carpet "falls" from step to step — hence the name.</p>
+<p><strong>What it looks like:</strong> clean, simple and slightly relaxed. From the side, you'll see the carpet bridge the gap under each nose rather than hugging it.</p>
+<p><strong>Why people choose it:</strong></p>
+<ul>
+<li>It's the <strong>fastest style to install</strong>, which usually keeps the labour cost down.</li>
+<li>It typically uses <strong>a little less carpet</strong> than a wrapped install.</li>
+<li>It works with almost every runner — patterned, striped, solid, wool or nylon — and suits a wide range of homes.</li>
+<li>Thicker, stiffer runners that are hard to bend tightly around a nose often look best done waterfall.</li>
+</ul>
+<p><strong>Things to consider:</strong> because the carpet doesn't hug the riser, the profile is less tailored. It's the method we recommend most often because it looks good, wears well and offers great value — but if you want the most fitted, custom look, Hollywood is the step up.</p>
+
+<h2>Hollywood (Wrapped) Installation</h2>
+<p>With a Hollywood install — also called a wrapped or upholstered style — the runner is pulled tightly around the nose of each tread and tucked in under it, then follows the riser all the way down. The carpet hugs every contour of the step.</p>
+<p><strong>What it looks like:</strong> sharp, tailored and fully fitted, with no exposed nose and no gap under the tread. It's a hallmark of high-end staircases and looks especially elegant with patterned runners, where the design flows neatly from step to step.</p>
+<p><strong>Why people choose it:</strong></p>
+<ul>
+<li>A <strong>custom, upholstered look</strong> that reads as more formal and finished.</li>
+<li>It's ideal for <strong>shaped or bullnose treads</strong>, where the carpet can follow the curve.</li>
+<li>The runner sits tight to the stair with no pocket under the nose.</li>
+</ul>
+<p><strong>Things to consider:</strong> Hollywood takes more time and skill to install, and it uses more carpet because the runner follows every surface of the step. Both of those add to the cost compared with waterfall. Very thick or stiff runners can also be harder to wrap neatly, so we'll tell you honestly if a particular runner is better suited to waterfall.</p>
+
+<h2>Where Do Stair Rods Come In?</h2>
+<p>Stair rods are decorative bars — in brass, iron or nickel finishes — fitted across the back of each tread where the carpet meets the riser. They're a separate finishing touch that can be added to a runner, and they give a traditional, polished detail that suits heritage homes and formal interiors. They're a popular choice in older Toronto homes, like the Victorians and Edwardians you find in <a href="/locations/the-annex">the Annex</a>, Rosedale and Cabbagetown. Rods add to the cost, so think of them as a style upgrade rather than a necessity.</p>
+
+<h2>Side-by-Side Comparison</h2>
+<ul>
+<li><strong>Look</strong> — Waterfall: clean and relaxed. Hollywood: tailored and fitted.</li>
+<li><strong>Installation time</strong> — Waterfall: faster. Hollywood: slower, more hand-fitting.</li>
+<li><strong>Carpet used</strong> — Waterfall: a little less. Hollywood: more.</li>
+<li><strong>Cost</strong> — Waterfall: usually lower. Hollywood: usually higher.</li>
+<li><strong>Best for</strong> — Waterfall: most homes, thicker runners, value-conscious projects. Hollywood: formal or high-end staircases, patterned runners, bullnose treads.</li>
+</ul>
+
+<h2>Does One Last Longer?</h2>
+<p>Both styles hold up well when they're installed properly with the right underpad and secure fastening. Stairs are the hardest-working floor in any house, and the nose of each step takes the most wear whichever style you choose. What matters more than the style is the quality of the runner itself — a durable fibre such as wool or nylon — and a firm underpad that keeps the carpet tight around each step. Our guides to <a href="/blog/best-stair-runner-materials">the best stair runner materials</a> and <a href="/blog/best-carpet-underpad-guide">choosing carpet underpad</a> cover both.</p>
+
+<h2>What About Landings, Winders and Curved Stairs?</h2>
+<p>Real Toronto staircases are rarely a simple straight run. Landings, pie-shaped winder steps and curved stairs all need careful cutting and fitting, and the right method can vary from step to step. The good news is that both waterfall and Hollywood can be adapted to non-standard stairs — this is where an experienced installer really earns their keep. We always measure curved and winder staircases in person before quoting, so we can show you exactly how the runner will turn the corners.</p>
+
+<h2>How to Decide</h2>
+<p><strong>Choose waterfall if</strong> you want a clean, timeless look, good value, a quicker install, or you've chosen a thicker runner.</p>
+<p><strong>Choose Hollywood if</strong> you want the most tailored, custom finish, you have shaped or bullnose treads, or your staircase is a centrepiece of a formal home.</p>
+<p><strong>Add stair rods if</strong> you love a traditional, heritage look and want the staircase to be a real feature.</p>
+<p>Still not sure? Ask us at your measure — we'll explain how your chosen runner will look each way on your particular stairs. If you're also weighing a runner against wall-to-wall carpet, read <a href="/blog/stair-runner-vs-carpeted-stairs">stair runner vs full carpet on stairs</a>.</p>
+
+<h2>Book a Free In-Home Measure</h2>
+<p>We'll come to you, measure your staircase — landings, winders and all — bring runner samples so you can see colours against your own wood, and recommend the installation style that suits your stairs and your budget. You'll get a clear written quote with no surprises. We install stair runners across <a href="/locations/toronto">Toronto</a> and the GTA.</p>
+<p>Call <a href="tel:4165333366">(416) 533-3366</a> or <a href="/contact">book your free in-home measure online</a>.</p>
+`,
+  },
 ];
 
 export function getArticle(slug: string): BlogArticle | undefined {
