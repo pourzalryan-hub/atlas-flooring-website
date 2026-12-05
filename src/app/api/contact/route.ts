@@ -87,6 +87,8 @@ export async function POST(req: Request) {
   const firstName = String(name || "").trim().split(/\s+/)[0] || "there";
   const customerBody = `Hi ${firstName},\r\n\r\nThanks for reaching out to Atlas Rug & Design Centre${product ? ` about ${product}` : ""}.\r\n\r\nI'd be glad to help. What's a good time for a quick call?\r\n\r\nTalk soon,\r\nRyan Atlas Rug & Design Centre\r\nCell: 647 895 9393\r\nOff: 416 533 3366`;
   const customerMailto = `mailto:${email}?subject=${encodeURIComponent(customerSubject)}&amp;body=${encodeURIComponent(customerBody)}`;
+  // Tap the address in the alert to open it in Google Maps (app on phones).
+  const mapsUrl = esc(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`);
   const notifyHtml = `
     <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#1C1C1C;max-width:600px;">
       <h2 style="margin:0 0 12px;">New website lead</h2>
@@ -94,7 +96,7 @@ export async function POST(req: Request) {
         <tr><td style="padding:4px 12px 4px 0;color:#6B6B6B;">Name</td><td style="padding:4px 0;"><strong>${esc(name)}</strong></td></tr>
         <tr><td style="padding:4px 12px 4px 0;color:#6B6B6B;">Phone</td><td style="padding:4px 0;"><a href="tel:${esc(phone)}">${esc(phone)}</a></td></tr>
         <tr><td style="padding:4px 12px 4px 0;color:#6B6B6B;">Email</td><td style="padding:4px 0;"><a href="mailto:${esc(email)}">${esc(email)}</a></td></tr>
-        <tr><td style="padding:4px 12px 4px 0;color:#6B6B6B;">Address</td><td style="padding:4px 0;">${esc(address) || "—"}</td></tr>
+        <tr><td style="padding:4px 12px 4px 0;color:#6B6B6B;">Address</td><td style="padding:4px 0;">${address ? `<a href="${mapsUrl}">${esc(address)}</a> <span style="color:#9a9a9a;font-size:13px;">(opens Google Maps)</span>` : "—"}</td></tr>
         <tr><td style="padding:4px 12px 4px 0;color:#6B6B6B;">Interested in</td><td style="padding:4px 0;">${esc(product) || "—"}</td></tr>
         <tr><td style="padding:4px 12px 4px 0;color:#6B6B6B;">Source</td><td style="padding:4px 0;">${esc(source)}</td></tr>
         <tr><td style="padding:4px 12px 4px 0;color:#6B6B6B;vertical-align:top;">Message</td><td style="padding:4px 0;">${esc(message).replace(/\n/g, "<br>") || "—"}</td></tr>
