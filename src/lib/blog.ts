@@ -822,6 +822,146 @@ export const articles: BlogArticle[] = [
 <p>Call <a href="tel:4165333366">(416) 533-3366</a> or <a href="/contact">book your free consultation online</a>.</p>
 `,
   },
+  {
+    slug: "best-carpet-underpad-guide",
+    title: "Carpet Underpad Guide: Which Carpet Pad Is Best for Your Home?",
+    description:
+      "What carpet underpad is best? A plain-English Toronto guide to pad density, thickness and memory foam — and which underpad suits bedrooms, stairs, basements and condos.",
+    category: "Carpet",
+    excerpt:
+      "The underpad is the part of your carpet you never see — and one of the biggest factors in how it feels and how long it lasts. Here's how to choose the right one for each room.",
+    date: "2026-12-01",
+    image: "/images/carpet-cut-pile.jpg",
+    body: `
+<p>When people shop for carpet, almost all the attention goes to colour, texture and fibre. The underpad — the cushion that sits between the carpet and the subfloor — barely gets a thought. That's a mistake, because the pad has a huge effect on how soft your carpet feels, how quiet and warm the room is, and, most importantly, how long the carpet lasts. At <a href="/about">Atlas Rug &amp; Design Centre</a> we've been installing <a href="/carpet">carpet and broadloom</a> in Toronto homes since 1959, and choosing the right underpad is part of every job we quote. Here's what you need to know.</p>
+
+<h2>What Does Carpet Underpad Actually Do?</h2>
+<p>Every time someone walks across a carpet, the fibres get pushed down and flexed. A good underpad absorbs much of that impact, so the carpet's fibres and backing don't take the full force. That's why a quality pad can add years to a carpet's life. It also:</p>
+<ul>
+<li><strong>Adds comfort</strong> — the cushioned, springy feel underfoot comes largely from the pad.</li>
+<li><strong>Reduces noise</strong> — it softens footsteps and helps stop sound travelling to the rooms below, which matters in semis, townhouses and condos.</li>
+<li><strong>Adds warmth</strong> — an extra layer of insulation over a cold subfloor, especially welcome in Toronto basements in January.</li>
+<li><strong>Smooths the floor</strong> — it hides small imperfections in the subfloor so they don't show through the carpet.</li>
+</ul>
+
+<h2>The Two Numbers That Matter: Density and Thickness</h2>
+<p>Most underpad is described by two specs, and it's easy to assume thicker is always better. It isn't.</p>
+
+<h3>Density (measured in pounds)</h3>
+<p>Density tells you how much material is packed into the pad — you'll see it written as 6lb, 8lb, 10lb and so on. A <strong>higher density means a firmer, more supportive pad</strong> that holds up better under traffic and protects the carpet longer. Low-density pad feels soft at first but compresses quickly, and once it bottoms out, the carpet above starts to wear faster.</p>
+
+<h3>Thickness</h3>
+<p>Thickness affects how plush the carpet feels. A thicker pad feels more cushioned, but too much thickness can be a problem: the carpet can flex too much with every step, which strains the backing, loosens the stretch over time, and can lead to wrinkles or ripples. It also matters on stairs, where a thick, soft pad makes the carpet move around the nose of each step.</p>
+<p>The sweet spot is a pad that's <strong>dense enough to support the carpet</strong> and <strong>thick enough to feel comfortable</strong> — matched to the room and the type of carpet.</p>
+
+<h2>The Main Types of Underpad We Use</h2>
+<p>We keep things simple with three tiers, each suited to different rooms:</p>
+<ul>
+<li><strong>Standard 8lb (about ¼" / 6mm)</strong> — good cushion and cost-effective. A sensible choice for low-traffic bedrooms and rental suites.</li>
+<li><strong>Premium 10lb (about ⅜" / 10mm)</strong> — noticeably more comfortable and supportive, and our go-to for living rooms, hallways and stairs, where it helps the carpet last longer.</li>
+<li><strong>Memory foam (about ½" / 12mm)</strong> — the most luxurious feel underfoot. Wonderful in a master bedroom or home theatre where comfort is the priority and traffic is lighter.</li>
+</ul>
+<p>You'll also hear the term "rebond" — pad made from recycled foam pieces bonded together. It's the most common type of carpet underpad in North America and offers a good balance of support, comfort and value. We'll tell you exactly which pad is in your quote.</p>
+
+<h2>Which Underpad for Which Room?</h2>
+<ul>
+<li><strong>Bedrooms</strong> — comfort comes first. A standard pad works well in guest rooms and kids' rooms; memory foam turns a master bedroom into something special.</li>
+<li><strong>Living and family rooms</strong> — these see daily traffic, so a premium, higher-density pad is worth it. It keeps the carpet looking good longer in the areas everyone walks through.</li>
+<li><strong>Hallways</strong> — high traffic in a narrow path. Go firm and supportive rather than extra-thick.</li>
+<li><strong>Stairs</strong> — the hardest-working carpet in the house. A dense, firm pad keeps the carpet tight around each step and helps prevent premature wear on the noses. Very soft or very thick pads are a poor choice here. See our <a href="/stair-runners">stair runners and stair carpet</a> page for more.</li>
+<li><strong>Basements</strong> — warmth and moisture are the concerns. Concrete is cold, so a good pad makes a big difference to comfort, and we'll talk about moisture protection if your basement has any history of dampness. Our guide to <a href="/blog/best-flooring-basements">the best flooring for Toronto basements</a> covers this in more detail.</li>
+<li><strong>Condos</strong> — sound transmission matters, and many buildings have rules about flooring and acoustic underlay. Check your condo's requirements before you choose; we're happy to help you work through them.</li>
+</ul>
+
+<h2>Matching the Pad to the Carpet</h2>
+<p>The type of carpet matters too. Cut-pile carpets like plush, Saxony, textured and frieze generally pair well with a standard or premium cushioned pad. <strong>Loop carpets, including Berber</strong>, usually need a thinner, firmer pad — too much cushion lets the loops flex excessively, which can stress the backing and cause the carpet to wear or ripple sooner. Not sure what kind of carpet you're looking at? Our guide to <a href="/blog/types-of-carpet-toronto">carpet types, piles and fibres</a> explains the differences.</p>
+<p>It's also worth knowing that some carpet manufacturers specify minimum underpad requirements as part of their warranty. We take those into account when we recommend a pad.</p>
+
+<h2>Should You Reuse Your Old Underpad?</h2>
+<p>Almost never. Old pad has already compressed and lost much of its support, and it can hold dust, allergens and odours. Putting new carpet over worn-out pad is like putting new tires on a car with worn suspension — the new carpet won't feel right and won't last as long as it should. Removing and disposing of your old carpet and underpad is included in our standard installation quotes, so there's no reason to keep it.</p>
+
+<h2>How Much Does Underpad Add to the Cost?</h2>
+<p>Underpad is a small part of the total price of a carpet job compared with the carpet itself, and moving up from a standard to a premium pad is usually a modest step for a real gain in comfort and carpet life. Your exact cost depends on the pad you choose and the size of the area. For a fuller picture of carpet pricing, see <a href="/blog/carpet-installation-cost-toronto">how much new carpet costs in Toronto</a>, and for an exact number, book a free measure — every quote we give lists the carpet, underpad and installation clearly.</p>
+
+<h2>Feel the Difference for Yourself</h2>
+<p>Underpad is easier to understand in person than on a spec sheet. Visit our Bathurst Street showroom and ask us to show you the options, or <a href="/contact">book a free in-home measure</a> and we'll recommend the right carpet and underpad for each room in your home, then leave you with a clear written quote. We serve homeowners across <a href="/locations/toronto">Toronto</a> and the GTA.</p>
+<p>Call <a href="tel:4165333366">(416) 533-3366</a> or <a href="/contact">book your free in-home measure online</a>.</p>
+`,
+  },
+  {
+    slug: "waterfall-vs-hollywood-stair-runner",
+    title: "Waterfall vs Hollywood Stair Runner: Which Installation Style Is Best?",
+    description:
+      "Waterfall or Hollywood (wrapped)? How the two stair runner installation styles differ in look, cost and wear — plus stair rods — and which suits your Toronto staircase.",
+    category: "Stair Runners",
+    excerpt:
+      "Two runners can use the exact same carpet and look completely different on the stairs — because of how they're installed. Here's the difference between waterfall and Hollywood, and how to choose.",
+    date: "2026-12-04",
+    image: "/images/project-stair-runner-annex.jpg",
+    body: `
+<p>Once you've picked the carpet for your stair runner, there's one more decision that has a surprisingly big effect on the finished look: <strong>how it's installed</strong>. The same runner can look crisp and modern or tailored and traditional depending on whether it's done "waterfall" or "Hollywood" style. At <a href="/about">Atlas Rug &amp; Design Centre</a> we've been installing <a href="/stair-runners">stair runners</a> on Toronto staircases since 1959, and we install both styles. Here's how they differ and how to decide.</p>
+
+<h2>First, a Quick Bit of Stair Vocabulary</h2>
+<p>To understand the two styles, it helps to know three words:</p>
+<ul>
+<li><strong>Tread</strong> — the flat part of the step you stand on.</li>
+<li><strong>Riser</strong> — the vertical face between one tread and the next.</li>
+<li><strong>Nose (or nosing)</strong> — the rounded front edge of the tread that sticks out slightly over the riser below.</li>
+</ul>
+<p>The difference between waterfall and Hollywood is all about what the runner does at the nose.</p>
+
+<h2>Waterfall Installation</h2>
+<p>With a waterfall install, the runner goes over the nose of each tread and then drops straight down to the bottom of the riser, leaving a small pocket of space between the carpet and the riser just under the nose. The carpet "falls" from step to step — hence the name.</p>
+<p><strong>What it looks like:</strong> clean, simple and slightly relaxed. From the side, you'll see the carpet bridge the gap under each nose rather than hugging it.</p>
+<p><strong>Why people choose it:</strong></p>
+<ul>
+<li>It's the <strong>fastest style to install</strong>, which usually keeps the labour cost down.</li>
+<li>It typically uses <strong>a little less carpet</strong> than a wrapped install.</li>
+<li>It works with almost every runner — patterned, striped, solid, wool or nylon — and suits a wide range of homes.</li>
+<li>Thicker, stiffer runners that are hard to bend tightly around a nose often look best done waterfall.</li>
+</ul>
+<p><strong>Things to consider:</strong> because the carpet doesn't hug the riser, the profile is less tailored. It's the method we recommend most often because it looks good, wears well and offers great value — but if you want the most fitted, custom look, Hollywood is the step up.</p>
+
+<h2>Hollywood (Wrapped) Installation</h2>
+<p>With a Hollywood install — also called a wrapped or upholstered style — the runner is pulled tightly around the nose of each tread and tucked in under it, then follows the riser all the way down. The carpet hugs every contour of the step.</p>
+<p><strong>What it looks like:</strong> sharp, tailored and fully fitted, with no exposed nose and no gap under the tread. It's a hallmark of high-end staircases and looks especially elegant with patterned runners, where the design flows neatly from step to step.</p>
+<p><strong>Why people choose it:</strong></p>
+<ul>
+<li>A <strong>custom, upholstered look</strong> that reads as more formal and finished.</li>
+<li>It's ideal for <strong>shaped or bullnose treads</strong>, where the carpet can follow the curve.</li>
+<li>The runner sits tight to the stair with no pocket under the nose.</li>
+</ul>
+<p><strong>Things to consider:</strong> Hollywood takes more time and skill to install, and it uses more carpet because the runner follows every surface of the step. Both of those add to the cost compared with waterfall. Very thick or stiff runners can also be harder to wrap neatly, so we'll tell you honestly if a particular runner is better suited to waterfall.</p>
+
+<h2>Where Do Stair Rods Come In?</h2>
+<p>Stair rods are decorative bars — in brass, iron or nickel finishes — fitted across the back of each tread where the carpet meets the riser. They're a separate finishing touch that can be added to a runner, and they give a traditional, polished detail that suits heritage homes and formal interiors. They're a popular choice in older Toronto homes, like the Victorians and Edwardians you find in <a href="/locations/the-annex">the Annex</a>, Rosedale and Cabbagetown. Rods add to the cost, so think of them as a style upgrade rather than a necessity.</p>
+
+<h2>Side-by-Side Comparison</h2>
+<ul>
+<li><strong>Look</strong> — Waterfall: clean and relaxed. Hollywood: tailored and fitted.</li>
+<li><strong>Installation time</strong> — Waterfall: faster. Hollywood: slower, more hand-fitting.</li>
+<li><strong>Carpet used</strong> — Waterfall: a little less. Hollywood: more.</li>
+<li><strong>Cost</strong> — Waterfall: usually lower. Hollywood: usually higher.</li>
+<li><strong>Best for</strong> — Waterfall: most homes, thicker runners, value-conscious projects. Hollywood: formal or high-end staircases, patterned runners, bullnose treads.</li>
+</ul>
+
+<h2>Does One Last Longer?</h2>
+<p>Both styles hold up well when they're installed properly with the right underpad and secure fastening. Stairs are the hardest-working floor in any house, and the nose of each step takes the most wear whichever style you choose. What matters more than the style is the quality of the runner itself — a durable fibre such as wool or nylon — and a firm underpad that keeps the carpet tight around each step. Our guides to <a href="/blog/best-stair-runner-materials">the best stair runner materials</a> and <a href="/blog/best-carpet-underpad-guide">choosing carpet underpad</a> cover both.</p>
+
+<h2>What About Landings, Winders and Curved Stairs?</h2>
+<p>Real Toronto staircases are rarely a simple straight run. Landings, pie-shaped winder steps and curved stairs all need careful cutting and fitting, and the right method can vary from step to step. The good news is that both waterfall and Hollywood can be adapted to non-standard stairs — this is where an experienced installer really earns their keep. We always measure curved and winder staircases in person before quoting, so we can show you exactly how the runner will turn the corners.</p>
+
+<h2>How to Decide</h2>
+<p><strong>Choose waterfall if</strong> you want a clean, timeless look, good value, a quicker install, or you've chosen a thicker runner.</p>
+<p><strong>Choose Hollywood if</strong> you want the most tailored, custom finish, you have shaped or bullnose treads, or your staircase is a centrepiece of a formal home.</p>
+<p><strong>Add stair rods if</strong> you love a traditional, heritage look and want the staircase to be a real feature.</p>
+<p>Still not sure? Ask us at your measure — we'll explain how your chosen runner will look each way on your particular stairs. If you're also weighing a runner against wall-to-wall carpet, read <a href="/blog/stair-runner-vs-carpeted-stairs">stair runner vs full carpet on stairs</a>.</p>
+
+<h2>Book a Free In-Home Measure</h2>
+<p>We'll come to you, measure your staircase — landings, winders and all — bring runner samples so you can see colours against your own wood, and recommend the installation style that suits your stairs and your budget. You'll get a clear written quote with no surprises. We install stair runners across <a href="/locations/toronto">Toronto</a> and the GTA.</p>
+<p>Call <a href="tel:4165333366">(416) 533-3366</a> or <a href="/contact">book your free in-home measure online</a>.</p>
+`,
+  },
 ];
 
 export function getArticle(slug: string): BlogArticle | undefined {
