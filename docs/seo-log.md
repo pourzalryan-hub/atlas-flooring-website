@@ -2,6 +2,8 @@
 
 Twice-weekly runs (Tue/Fri). Each entry: date, post title, slug, target keyword, technical fixes.
 Never repeat a topic or target keyword listed here or already in `src/lib/blog.ts`.
+**Pick each run's topic from the blog queue in `docs/keyword-map.md` (section 3), in order,** and
+skip anything in its "Skip" list. These targets come from real Keyword Planner data.
 
 ## Posts that existed before the agent started
 | Slug | Topic / keyword |
