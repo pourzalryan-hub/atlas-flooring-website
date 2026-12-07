@@ -146,6 +146,20 @@ const crossSellItems = [
     href: "/hardwood",
     image: "/images/runner-cross-sell-hardwood.jpg",
   },
+  {
+    label: "Stair Carpet",
+    description:
+      "Prefer carpet wall to wall on every step? We supply and install full stair carpet, landings included.",
+    href: "/stair-carpet",
+    image: "/images/runner-fully-carpeted.jpg",
+  },
+  {
+    label: "Hallway Runners",
+    description:
+      "Carry your stair runner into the upstairs hall with a matching runner cut to any length.",
+    href: "/hallway-runners",
+    image: "/images/project-carpet-midtown-condo-hall.jpeg",
+  },
 ];
 
 export default function StairRunnersPage() {

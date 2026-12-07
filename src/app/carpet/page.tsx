@@ -233,6 +233,18 @@ export default function CarpetPage() {
             <Link href="/area-rugs" className="text-gold font-semibold hover:underline">
               area rugs
             </Link>
+            . We also handle{" "}
+            <Link href="/carpet-installation" className="text-gold font-semibold hover:underline">
+              carpet installation
+            </Link>{" "}
+            from start to finish, wall-to-wall{" "}
+            <Link href="/stair-carpet" className="text-gold font-semibold hover:underline">
+              stair carpet
+            </Link>
+            , and custom{" "}
+            <Link href="/hallway-runners" className="text-gold font-semibold hover:underline">
+              hallway runners
+            </Link>
             .
           </p>
         </div>

@@ -22,7 +22,7 @@ the Canada number only shows which topics are big overall.
 | `/blog/carpet-installation-cost-toronto` | carpet installation cost 170 (2,400), carpet replacement cost 30 (390), carpet cost per square foot 30 (590), carpeting costs 30 (320) |
 | `/blog/stair-runner-cost-toronto` | cost to recarpet stairs / stair carpet installation cost 20 (170) |
 
-## 2. New service pages to build (biggest gaps)
+## 2. New service pages (1–3 built 2026-12-07; 4 waiting on Ryan)
 
 | Priority | New page | Main keywords — Toronto (Canada) | Toronto total |
 |---|---|---|---|
