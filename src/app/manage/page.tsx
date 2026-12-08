@@ -24,6 +24,7 @@ type Lead = {
   notes: string
   source?: string
   installDate?: string
+  installer?: string        // who's doing the install (see INSTALLERS)
   tasks?: string
   quote?: QuoteData
   lostReason?: string
@@ -59,6 +60,9 @@ const LOST_REASONS = [
 
 // Post-sale operational to-dos — independent of the pipeline stage. A job can
 // need several at once (ordered + binding + unpaid). Stored comma-separated.
+// Installers who can be assigned to a job.
+const INSTALLERS = ['Memad', 'Husem', 'Erdem']
+
 const JOB_TASKS = [
   { key: 'sendquote', label: 'Send quote', short: 'Send quote', icon: 'doc' },
   { key: 'schedule', label: 'Schedule install', short: 'Schedule', icon: 'calendar' },
@@ -1012,6 +1016,15 @@ function MapLink({ address, className = '' }: { address: string; className?: str
   )
 }
 
+// "Memad" in green, or an amber nudge when an install has nobody assigned yet.
+function InstallerTag({ name }: { name?: string }) {
+  return name ? (
+    <p className="flex items-center gap-1 text-[11px] font-semibold text-emerald-700 truncate"><Icon name="wrench" className="w-3 h-3 shrink-0" />{name}</p>
+  ) : (
+    <p className="flex items-center gap-1 text-[11px] font-semibold text-amber-700 truncate"><Icon name="wrench" className="w-3 h-3 shrink-0" />No installer yet</p>
+  )
+}
+
 function ApptRow({ lead, badge, kind, onOpen }: { lead: Lead; badge: string; kind?: 'measure' | 'install'; onOpen: () => void }) {
   const phone = String(lead.phone ?? '')
   const hasPhone = /\d/.test(phone)
@@ -1027,6 +1040,7 @@ function ApptRow({ lead, badge, kind, onOpen }: { lead: Lead; badge: string; kin
       <div className="min-w-0 flex-1">
         <p className="font-semibold text-[15px] text-charcoal truncate">{lead.name || '(no name)'}</p>
         {lead.product && <p className="text-warm-grey text-xs truncate">{lead.product}</p>}
+        {kind === 'install' && <InstallerTag name={lead.installer} />}
         {lead.address && <MapLink address={lead.address} className="text-gold-dark text-xs underline underline-offset-2 truncate inline-block max-w-full" />}
       </div>
       {hasPhone && <RoundAction href={`tel:${phone}`} label="Call" icon="phone" />}
@@ -1038,6 +1052,7 @@ function ScheduleView({ leads, onOpen, onBook }: { leads: Lead[]; onOpen: (l: Le
   const [offset, setOffset] = useState(0)
   const [booking, setBooking] = useState<{ date: string; slot: string } | null>(null)
   const [mode, setMode] = useState<'week' | 'month'>('week')
+  const [who, setWho] = useState('') // installer filter for the week board ('' = everyone)
   const todayISO = toISO(new Date())
   const start = startOfWeek(new Date(), offset)
   const end = new Date(start)
@@ -1059,9 +1074,14 @@ function ScheduleView({ leads, onOpen, onBook }: { leads: Lead[]; onOpen: (l: Le
     .flatMap((l) => leadEvents(l))
     .filter((e) => e.date >= startISO && e.date <= endISO)
     .sort((a, b) => (a.date !== b.date ? (a.date < b.date ? -1 : 1) : a.sort - b.sort))
+  // Installs this week per installer, for the filter chips.
+  const weekInstalls = events.filter((e) => e.kind === 'install')
+  const installCount = (n: string) => weekInstalls.filter((e) => (e.lead.installer || '') === n).length
+  // When an installer is picked, show only their installs.
+  const shown = who ? events.filter((e) => e.kind === 'install' && (who === '?' ? !e.lead.installer : e.lead.installer === who)) : events
   // Today-and-upcoming first; already-passed days drop to the bottom.
-  const upcoming = events.filter((e) => e.date >= todayISO)
-  const past = events.filter((e) => e.date < todayISO)
+  const upcoming = shown.filter((e) => e.date >= todayISO)
+  const past = shown.filter((e) => e.date < todayISO)
 
   return (
     <div>
@@ -1135,6 +1155,27 @@ function ScheduleView({ leads, onOpen, onBook }: { leads: Lead[]; onOpen: (l: Le
         <p className="text-[11px] text-stone-400 mt-2">Tap <span className="text-emerald-700 font-semibold">Open +</span> to book a lead in, or a name to open it. Other booked times show in amber.</p>
       </div>
 
+      {/* Installer filter — whose installs to show on the board this week */}
+      {weekInstalls.length > 0 && (
+        <div className="mb-3">
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-warm-grey mb-1.5">Installs this week by installer</p>
+          <div className="flex flex-wrap gap-1.5">
+            {[{ k: '', label: `All · ${weekInstalls.length}` },
+              ...INSTALLERS.map((n) => ({ k: n, label: `${n} · ${installCount(n)}` })),
+              ...(installCount('') > 0 ? [{ k: '?', label: `No installer · ${installCount('')}` }] : []),
+            ].map((c) => (
+              <button key={c.k || 'all'} onClick={() => setWho(c.k)}
+                className={`text-xs font-semibold rounded-full px-3 py-1.5 border transition-colors ${
+                  who === c.k ? 'bg-emerald-700 text-white border-emerald-700'
+                    : c.k === '?' ? 'bg-amber-50 text-amber-800 border-amber-200'
+                    : 'bg-white text-charcoal border-stone-200 hover:border-gold'}`}>
+                {c.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
       <div className="grid grid-cols-2 gap-3">
         <div>
           <div className="flex items-center gap-1.5 mb-2">
@@ -1145,23 +1186,23 @@ function ScheduleView({ leads, onOpen, onBook }: { leads: Lead[]; onOpen: (l: Le
             {sold.length === 0 ? (
               <p className="text-stone-300 text-xs">Nothing waiting</p>
             ) : (
-              sold.map((l) => <BoardCard key={l.row} lead={l} sub={soldSub(l)} tone="indigo" onOpen={() => onOpen(l)} />)
+              sold.map((l) => <BoardCard key={l.row} lead={l} sub={soldSub(l)} tone="indigo" onOpen={() => onOpen(l)} showInstaller={!!l.installDate} />)
             )}
           </div>
         </div>
         <div>
           <div className="flex items-center gap-1.5 mb-2">
             <span className="w-2 h-2 rounded-full bg-emerald-500" />
-            <p className="text-xs font-semibold text-charcoal">This week <span className="text-warm-grey">({events.length})</span></p>
+            <p className="text-xs font-semibold text-charcoal">{who ? (who === '?' ? 'No installer' : who) : 'This week'} <span className="text-warm-grey">({shown.length})</span></p>
           </div>
           <div className="space-y-2">
-            {events.length === 0 ? (
-              <p className="text-stone-300 text-xs">Nothing scheduled</p>
+            {shown.length === 0 ? (
+              <p className="text-stone-300 text-xs">{who ? 'No installs this week' : 'Nothing scheduled'}</p>
             ) : (
               <>
                 {upcoming.map((e) => (
                   <BoardCard key={`${e.lead.row}-${e.kind}`} lead={e.lead} tone={e.kind === 'install' ? 'emerald' : 'amber'} onOpen={() => onOpen(e.lead)}
-                    sub={`${e.kind === 'install' ? 'Install' : e.badge} · ${shortDay(e.date)}${e.date === todayISO ? ' · Today' : ''}`} />
+                    showInstaller={e.kind === 'install'} sub={`${e.kind === 'install' ? 'Install' : e.badge} · ${shortDay(e.date)}${e.date === todayISO ? ' · Today' : ''}`} />
                 ))}
                 {past.length > 0 && (
                   <>
@@ -1169,7 +1210,7 @@ function ScheduleView({ leads, onOpen, onBook }: { leads: Lead[]; onOpen: (l: Le
                     {past.map((e) => (
                       <div key={`${e.lead.row}-${e.kind}`} className="opacity-60">
                         <BoardCard lead={e.lead} tone={e.kind === 'install' ? 'emerald' : 'amber'} onOpen={() => onOpen(e.lead)}
-                          sub={`${e.kind === 'install' ? 'Install' : e.badge} · ${shortDay(e.date)}`} />
+                          showInstaller={e.kind === 'install'} sub={`${e.kind === 'install' ? 'Install' : e.badge} · ${shortDay(e.date)}`} />
                       </div>
                     ))}
                   </>
@@ -1270,7 +1311,8 @@ function MonthCalendar({ leads, onOpen }: { leads: Lead[]; onOpen: (l: Lead) => 
               ...evs.map((e) => ({
                 key: `${e.lead.row}-${e.kind}`,
                 cls: e.kind === 'install' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800',
-                text: firstName(e.lead.name),
+                // Installs show the installer's initial, e.g. "Nina · M".
+                text: e.kind === 'install' && e.lead.installer ? `${firstName(e.lead.name)} · ${e.lead.installer.slice(0, 1)}` : firstName(e.lead.name),
               })),
               ...(fresh > 0 ? [{ key: 'new', cls: 'bg-blue-100 text-blue-800', text: `${fresh} new` }] : []),
             ]
@@ -1338,7 +1380,7 @@ const CARD_TONE: Record<string, { bar: string; text: string }> = {
   amber: { bar: 'border-l-amber-400', text: 'text-amber-700' }, // measure appointment
   emerald: { bar: 'border-l-emerald-600', text: 'text-emerald-700' }, // install
 }
-function BoardCard({ lead, sub, tone, onOpen }: { lead: Lead; sub: string; tone: 'indigo' | 'amber' | 'emerald'; onOpen: () => void }) {
+function BoardCard({ lead, sub, tone, onOpen, showInstaller }: { lead: Lead; sub: string; tone: 'indigo' | 'amber' | 'emerald'; onOpen: () => void; showInstaller?: boolean }) {
   const t = CARD_TONE[tone]
   return (
     <div
@@ -1348,6 +1390,7 @@ function BoardCard({ lead, sub, tone, onOpen }: { lead: Lead; sub: string; tone:
       <p className="font-semibold text-sm text-charcoal truncate">{lead.name || '(no name)'}</p>
       {lead.product && <p className="text-warm-grey text-[11px] truncate">{lead.product}</p>}
       {sub && <p className={`text-[11px] mt-0.5 truncate ${t.text}`}>{sub}</p>}
+      {showInstaller && <InstallerTag name={lead.installer} />}
       {num(lead.value) > 0 && <p className="text-[11px] font-semibold text-charcoal mt-0.5">{dollars(num(lead.value))}</p>}
     </div>
   )
@@ -1573,7 +1616,7 @@ function Row({ lead, onOpen, reason, stat }: { lead: Lead; onOpen: () => void; r
   const stage = normalize(lead.status)
   const appt = parseAppt(String(lead.bookedDate || ''))
   const apptText = appt.date ? `${fmtApptDate(appt.date)}${appt.window ? ` · ${appt.window}` : ''}` : null
-  const installText = lead.installDate ? `Install ${fmtApptDate(String(lead.installDate))}` : null
+  const installText = lead.installDate ? `Install ${fmtApptDate(String(lead.installDate))}${lead.installer ? ` (${lead.installer})` : ''}` : null
   const sub = [
     lead.product || null,
     apptText,
@@ -1651,6 +1694,7 @@ function Detail({ lead, onClose, onSaved, duplicates = [], onOpenLead, onDelete 
   const [apptDate, setApptDate] = useState(appt0.date)
   const [apptWindow, setApptWindow] = useState(appt0.window)
   const [installDate, setInstallDate] = useState(String(lead.installDate ?? ''))
+  const [installer, setInstaller] = useState(String(lead.installer ?? ''))
   const [value, setValue] = useState(String(lead.value ?? ''))
   const [material, setMaterial] = useState(String(lead.material ?? ''))
   const [install, setInstall] = useState(String(lead.install ?? ''))
@@ -1737,11 +1781,11 @@ ${lead.product ? `<div class="muted">${escHtml(String(lead.product))}</div>` : '
       const res = await fetch('/manage/api/update', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ row: lead.row, name, phone, email, product, source, status, followUp, address, lostReason, bookedDate, installDate, value, material, install, deposit, payment, notes, tasks: tasks.join(','), quote }),
+        body: JSON.stringify({ row: lead.row, name, phone, email, product, source, status, followUp, address, lostReason, bookedDate, installDate, installer, value, material, install, deposit, payment, notes, tasks: tasks.join(','), quote }),
       })
       const json = await res.json()
       if (!json?.ok) throw new Error(json?.error || 'Save failed')
-      onSaved(lead.row, { name, phone, email, product, source, status, followUp, address, lostReason, bookedDate, installDate, value, material, install, deposit, payment, notes, tasks: tasks.join(','), quote })
+      onSaved(lead.row, { name, phone, email, product, source, status, followUp, address, lostReason, bookedDate, installDate, installer, value, material, install, deposit, payment, notes, tasks: tasks.join(','), quote })
       setSaved(true)
       setTimeout(() => setSaved(false), 2500)
       return true
@@ -1766,6 +1810,7 @@ ${lead.product ? `<div class="muted">${escHtml(String(lead.product))}</div>` : '
     lostReason !== (lead.lostReason ?? '') ||
     joinAppt(apptDate, apptWindow) !== String(lead.bookedDate ?? '') ||
     installDate !== String(lead.installDate ?? '') ||
+    installer !== String(lead.installer ?? '') ||
     value !== String(lead.value ?? '') ||
     material !== String(lead.material ?? '') ||
     install !== String(lead.install ?? '') ||
@@ -1791,7 +1836,7 @@ ${lead.product ? `<div class="muted">${escHtml(String(lead.product))}</div>` : '
     const t = setTimeout(() => { void save() }, 900)
     return () => clearTimeout(t)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dirty, name, phone, email, product, source, status, followUp, address, lostReason, apptDate, apptWindow, installDate, value, material, install, deposit, payment, notes, tasks, quote])
+  }, [dirty, name, phone, email, product, source, status, followUp, address, lostReason, apptDate, apptWindow, installDate, installer, value, material, install, deposit, payment, notes, tasks, quote])
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
@@ -1950,7 +1995,7 @@ ${lead.product ? `<div class="muted">${escHtml(String(lead.product))}</div>` : '
               <span className="text-xs font-semibold uppercase tracking-wide text-warm-grey">To-do</span>
               <span className="flex items-center gap-1.5 text-sm text-charcoal">
                 {tasks.length ? `${tasks.length} active` : 'None'}
-                {installDate ? ` · Install ${fmtApptDate(installDate)}` : ''}
+                {installDate ? ` · Install ${fmtApptDate(installDate)}${installer ? ` · ${installer}` : ''}` : ''}
                 <Icon name="chevron-down" className={`w-4 h-4 text-stone-400 transition-transform ${todoOpen ? 'rotate-180' : ''}`} />
               </span>
             </button>
@@ -1993,6 +2038,23 @@ ${lead.product ? `<div class="muted">${escHtml(String(lead.product))}</div>` : '
                     </button>
                   </div>
                 )}
+                <div>
+                  <p className="text-xs text-warm-grey mb-1.5">Installer</p>
+                  <div className="flex flex-wrap gap-2">
+                    {[...INSTALLERS, ...(installer && !INSTALLERS.includes(installer) ? [installer] : [])].map((n) => {
+                      const on = installer === n
+                      return (
+                        <button key={n} type="button" onClick={() => setInstaller(on ? '' : n)}
+                          className={`flex items-center gap-1.5 pl-2.5 pr-3 py-1.5 rounded-full text-sm border transition-colors ${
+                            on ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-white text-charcoal border-stone-200 hover:border-gold'}`}>
+                          <Icon name={on ? 'check' : 'wrench'} className={`w-4 h-4 ${on ? '' : 'text-gold-dark'}`} />
+                          {n}
+                        </button>
+                      )
+                    })}
+                  </div>
+                  {installDate && !installer && <p className="text-[11px] text-amber-700 mt-1.5">Pick who&apos;s doing this install.</p>}
+                </div>
               </div>
             )}
           </div>

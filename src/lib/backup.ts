@@ -18,6 +18,7 @@ const COLUMNS: [key: string, label: string][] = [
   ["source", "Source"],
   ["bookedDate", "Measure appointment"],
   ["installDate", "Install date"],
+  ["installer", "Installer"],
   ["value", "Job value"],
   ["deposit", "Paid so far"],
   ["balance", "Balance owing"],
