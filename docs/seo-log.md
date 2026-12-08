@@ -66,3 +66,9 @@ skip anything in its "Skip" list. These targets come from real Keyword Planner d
 - **Slug:** `waterfall-vs-hollywood-stair-runner`
 - **Target keyword:** waterfall vs hollywood stair runner (also: stair runner installation styles, wrapped stair runner)
 - **Technical fixes:** none (monthly check done 2026-12-01).
+
+### 2026-12-08
+- **Post:** Stair Runner Installation: What a Professional Install Involves
+- **Slug:** `stair-runner-installation`
+- **Target keyword:** stair runner installation (also: carpet runner for stairs installation). From keyword-map blog queue #1.
+- **Technical fixes:** none (monthly check done 2026-12-01).

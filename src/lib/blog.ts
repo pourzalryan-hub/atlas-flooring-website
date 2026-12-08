@@ -962,6 +962,73 @@ export const articles: BlogArticle[] = [
 <p>Call <a href="tel:4165333366">(416) 533-3366</a> or <a href="/contact">book your free in-home measure online</a>.</p>
 `,
   },
+  {
+    slug: "stair-runner-installation",
+    title: "Stair Runner Installation: What a Professional Install Involves",
+    description:
+      "Stair runner installation, step by step: measuring, underpad, tack strips, stretching and finishing — plus how long it takes and why professional installation matters.",
+    category: "Stair Runners",
+    excerpt:
+      "A stair runner is only as good as its installation. Here's exactly what happens during a professional stair runner install, from the first measurement to the last step — and how to get your stairs ready.",
+    date: "2026-12-08",
+    image: "/images/project-stair-runner-high-park.jpg",
+    body: `
+<p>You've found the perfect runner — the pattern, the colour, the feel underfoot. But how it's installed decides whether it looks crisp and stays put for years, or shifts, bunches and wears out early. Stair runner installation is precise, hands-on work, and it's also a safety issue: a loose runner on a staircase is a trip hazard. At <a href="/about">Atlas Rug &amp; Design Centre</a> we've been installing <a href="/stair-runners">stair runners</a> on Toronto staircases since 1959. Here's exactly what a professional carpet runner installation for stairs involves, step by step, so you know what to expect.</p>
+
+<h2>Step 1: Measuring the Stairs in Person</h2>
+<p>Every staircase is different, so every good runner installation starts with an in-person measure — never a guess from a photo. We measure:</p>
+<ul>
+<li><strong>Tread depth and riser height</strong> on each step, because they're rarely all identical, especially in older Toronto homes.</li>
+<li><strong>Tread width</strong>, so we can recommend the right runner width. The most common widths are 24, 32 and 36 inches, with 2 to 4 inches of wood showing on each side as the traditional standard.</li>
+<li><strong>The number of steps</strong>, plus any landings, winders (pie-shaped steps) or curves.</li>
+<li><strong>The nosing</strong> — the front edge of each tread — since its shape affects which installation style works best.</li>
+</ul>
+<p>The installation method also changes how much runner you need: a Hollywood (wrapped) install uses more material than a waterfall install. If you're weighing the two, our guide to <a href="/blog/waterfall-vs-hollywood-stair-runner">waterfall vs Hollywood stair runners</a> explains the difference. With accurate measurements, you get a written quote that covers the runner, underpad and installation, with no surprises on install day.</p>
+
+<h2>Step 2: Preparing the Runner</h2>
+<p>Many runners are sold as finished rolls with bound edges, ready to install. Others are cut from broadloom carpet to the exact width your stairs need, and then the long edges are bound or serged so they won't fray. Either way, the runner is prepared to the measured length (with a little extra for fitting) before install day.</p>
+
+<h2>Step 3: Preparing the Stairs</h2>
+<p>On install day, the crew starts by checking the staircase. If there's old carpet or an old runner, it comes off along with the old underpad, staples and worn tack strips. Any loose or squeaky treads are worth fixing at this point, since you won't want to lift the new runner to get at them later. The stairs are cleaned so the new materials sit flat.</p>
+
+<h2>Step 4: Tack Strips</h2>
+<p>Thin wooden tack strips with angled pins are fastened at the back of each tread, where the tread meets the riser. They're what grip the runner and hold it tight in the crease of each step. Importantly, they sit where the runner will cover them, not on the visible face of your wood — so if you ever remove the runner, the strips come out and any small nail holes are easily filled and sanded.</p>
+
+<h2>Step 5: Underpad</h2>
+<p>A firm, dense underpad is cut for each tread, trimmed slightly narrower than the runner so it stays hidden under the edges. The pad adds comfort and quiet, protects the runner from wear against the edge of each step, and helps it last longer. On stairs, firmer is better: a thick, soft pad lets the runner move around the nose and wear out sooner. Our <a href="/blog/best-carpet-underpad-guide">carpet underpad guide</a> explains why.</p>
+
+<h2>Step 6: Centring, Stretching and Securing</h2>
+<p>This is where experience shows. The runner is started at the bottom or top step and carefully centred so the same amount of wood shows on both sides, all the way up. Patterned runners need extra care so the design lines up step after step instead of drifting.</p>
+<p>The runner is then stretched tight over each tread and pressed into the tack strip at the back. With a waterfall install, it drops straight down over the nose to the riser below; with a Hollywood install, it's pulled tight around the nose and secured underneath, following the shape of every step. Each step is fastened so there's no slack — that tension is what keeps the runner flat, safe and looking sharp.</p>
+
+<h2>Step 7: Landings, Turns and Curves</h2>
+<p>A straight staircase is the simplest job. Landings, winders and curved stairs need precise on-site cutting and mitering so the runner turns the corner cleanly and the pattern stays aligned. This is the part of the job that takes the most skill, and it's why we always measure non-standard stairs in person before quoting.</p>
+
+<h2>Step 8: Finishing Touches</h2>
+<p>If you've chosen decorative stair rods, they're fitted across the back of each tread for a traditional, polished look. The ends of the runner are finished neatly at the top and bottom of the staircase. Finally, the crew cleans up, takes away the old materials, and walks you through the finished stairs.</p>
+
+<h2>How Long Does Stair Runner Installation Take?</h2>
+<p>A standard straight staircase of 12 to 16 steps typically takes <strong>three to five hours</strong>. Curved stairs, winders and landings add time. Most jobs are done in a single visit, and you can use the stairs as soon as the crew is finished. For the wider picture, see <a href="/blog/how-long-does-carpet-installation-take">how long carpet installation takes</a>.</p>
+
+<h2>Can You Install a Stair Runner Yourself?</h2>
+<p>Some handy homeowners try, but we'd encourage caution. Getting the runner perfectly centred, stretched evenly and secured firmly on every step takes specialized tools and a lot of practice, and mistakes are hard to undo once the runner is cut. A runner that's loose, poorly stretched or held with misplaced tack strips can shift underfoot — a real hazard on stairs, especially for children and older family members. Professional installation ensures the runner is secure, smooth and flat from top to bottom.</p>
+
+<h2>Getting Ready for Install Day</h2>
+<ul>
+<li>Clear anything off the stairs and the areas at the top and bottom.</li>
+<li>Plan for pets and kids to be kept away from the stairs while the crew works — there are tools and tack strips with sharp pins.</li>
+<li>If you're refinishing your stairs first, have the finish fully cured before the runner goes down.</li>
+<li>Have another way up and down if possible, or plan to stay off the stairs for a few hours.</li>
+</ul>
+
+<h2>Runner or Full Stair Carpet?</h2>
+<p>If you're still deciding between a runner and covering the stairs wall to wall, see our <a href="/stair-carpet">stair carpet installation</a> page and our comparison of <a href="/blog/stair-runner-vs-carpeted-stairs">stair runners vs carpeted stairs</a>.</p>
+
+<h2>Book a Free In-Home Measure</h2>
+<p>The first step of every great stair runner installation is an accurate measure. We'll come to your home, measure every tread, riser and landing, bring runner samples so you can see them against your own wood, and give you an exact written quote. We install stair runners across <a href="/locations/toronto">Toronto</a> and the GTA, from <a href="/locations/leaside">Leaside</a> to <a href="/locations/high-park">High Park</a>.</p>
+<p>Call <a href="tel:4165333366">(416) 533-3366</a> or <a href="/contact">book your free in-home measure online</a>.</p>
+`,
+  },
 ];
 
 export function getArticle(slug: string): BlogArticle | undefined {
