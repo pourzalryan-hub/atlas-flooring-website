@@ -72,3 +72,9 @@ skip anything in its "Skip" list. These targets come from real Keyword Planner d
 - **Slug:** `stair-runner-installation`
 - **Target keyword:** stair runner installation (also: carpet runner for stairs installation). From keyword-map blog queue #1.
 - **Technical fixes:** none (monthly check done 2026-12-01).
+
+### 2026-12-11
+- **Post:** Broadloom vs Carpet: What Does "Broadloom" Actually Mean?
+- **Slug:** `broadloom-vs-carpet`
+- **Target keyword:** broadloom vs carpet (also: broadloom, what is broadloom, broadloom carpet). From keyword-map blog queue #2.
+- **Technical fixes:** none (monthly check done 2026-12-01).

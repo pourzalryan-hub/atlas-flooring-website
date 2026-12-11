@@ -1029,6 +1029,69 @@ export const articles: BlogArticle[] = [
 <p>Call <a href="tel:4165333366">(416) 533-3366</a> or <a href="/contact">book your free in-home measure online</a>.</p>
 `,
   },
+  {
+    slug: "broadloom-vs-carpet",
+    title: "Broadloom vs Carpet: What Does \"Broadloom\" Actually Mean?",
+    description:
+      "Broadloom vs carpet — is there a difference? What broadloom means, why Torontonians say it, how it's installed, and how it compares with area rugs and carpet tiles.",
+    category: "Carpet",
+    excerpt:
+      "Walk into almost any Toronto flooring store and you'll see the word \"broadloom.\" Is it different from carpet? Here's what broadloom really means — and why it matters when you're shopping.",
+    date: "2026-12-11",
+    image: "/images/carpet-hero.jpg",
+    body: `
+<p>If you've shopped for flooring in Toronto, you've almost certainly seen the word <strong>broadloom</strong> — on store signs, in ads, on quotes. It raises a fair question: is broadloom different from carpet? Is it better? More expensive? The short answer is that broadloom and carpet are mostly the same thing, described in different ways. At <a href="/about">Atlas Rug &amp; Design Centre</a> we've been selling and installing <a href="/carpet">carpet and broadloom</a> on Bathurst Street since 1959, so here's a plain-English explanation of broadloom vs carpet and why the difference in wording matters when you shop.</p>
+
+<h2>What Is Broadloom?</h2>
+<p>"Broadloom" describes how carpet is made and sold rather than what it's made of. The name comes from the <strong>broad looms</strong> (and today, wide tufting machines) used to produce carpet in very wide rolls — typically around 12 feet wide in North America, with some products made wider. Carpet made this way is cut from the roll to fit your room and installed wall to wall.</p>
+<p>So when someone says "broadloom," they mean <strong>wall-to-wall carpet cut from a wide roll</strong>. It isn't a particular fibre, pile style or quality level. A broadloom can be wool or nylon, plush or Berber, budget or premium.</p>
+
+<h2>Broadloom vs Carpet: Is There a Difference?</h2>
+<p>In everyday use, not really. "Carpet" is the broad, general word for any textile floor covering: wall-to-wall carpet, area rugs, runners, carpet tiles, even a bath mat. "Broadloom" is a narrower term for one kind of carpet: the wide-roll, wall-to-wall kind.</p>
+<ul>
+<li><strong>All broadloom is carpet.</strong></li>
+<li><strong>Not all carpet is broadloom.</strong> A woven area rug made to a fixed size, or carpet tiles that come in squares, aren't broadloom.</li>
+</ul>
+<p>When you're shopping for wall-to-wall carpet for a bedroom, basement or staircase, "broadloom" and "carpet" mean the same thing — you'll see both words used on our own site.</p>
+
+<h2>Why Do Torontonians Say "Broadloom"?</h2>
+<p>"Broadloom" is especially common in Canada, and you'll hear it a lot in Toronto. Many long-established carpet stores in the city use the word in their names and signs, and plenty of homeowners grew up hearing "we're getting broadloom put in" rather than "we're getting carpet." In much of the United States, people are more likely to just say "wall-to-wall carpet." The product is the same; it's simply regional vocabulary that has stuck around.</p>
+<p>So if you search for "broadloom Toronto" or "carpet Toronto," you're looking for the same thing — and you'll find both at our showroom.</p>
+
+<h2>How Broadloom Is Sold and Installed</h2>
+<p>Because broadloom comes off a wide roll, it's sold by area (by the square foot or square yard) and cut to fit your space. A few practical things follow from that:</p>
+<ul>
+<li><strong>Measuring matters.</strong> Your installer plans how the roll will be cut to cover each room with the least waste and the fewest seams, and with the pile running the same direction throughout. That's why an accurate in-home measure is so important.</li>
+<li><strong>Seams.</strong> A room wider than the roll needs a seam where two pieces meet. A skilled installer places seams in low-traffic areas and away from direct light, where they're hardest to see.</li>
+<li><strong>Installation.</strong> Broadloom is usually stretched over a cushioned underpad and held in place by tack strips around the edges of the room. Our <a href="/blog/best-carpet-underpad-guide">carpet underpad guide</a> explains why the pad matters, and our <a href="/carpet-installation">carpet installation</a> page covers the process.</li>
+</ul>
+
+<h2>Broadloom vs Area Rugs, Runners and Carpet Tiles</h2>
+<h3>Area rugs</h3>
+<p>An area rug is a loose-laid piece that covers part of the floor. Many are made to fixed sizes, but a broadloom can also become an area rug: cut to the exact size you need and finished with bound edges. That's how we make our <a href="/area-rugs">custom area rugs</a>, so you get any size, in any of the colours and textures in our broadloom range.</p>
+<h3>Runners</h3>
+<p>Stair runners and hallway runners are long, narrow strips. Some are woven as finished runners; others are cut from broadloom and bound. Our <a href="/hallway-runners">hallway runners</a> are cut from broadloom to any length, which also means a hallway runner can match a stair runner exactly.</p>
+<h3>Carpet tiles</h3>
+<p>Carpet tiles are squares laid side by side, mostly used in offices and commercial spaces because damaged tiles can be swapped out individually. They're practical, but most homeowners prefer the seamless, softer look and feel of broadloom.</p>
+
+<h2>Is Broadloom Good Quality?</h2>
+<p>Since broadloom just describes the format, quality depends entirely on the specific product. The things that really decide how a broadloom looks and lasts are the same as for any carpet:</p>
+<ul>
+<li><strong>Fibre</strong> — wool for natural luxury and resilience, nylon for toughness and stain resistance, polyester for value in lower-traffic rooms.</li>
+<li><strong>Pile style</strong> — plush, textured, frieze, loop or Berber, each suited to different rooms.</li>
+<li><strong>Density</strong> — more yarn packed in means better resistance to crushing and wear.</li>
+<li><strong>Underpad and installation</strong> — even a great broadloom will underperform over a poor pad or with a loose stretch.</li>
+</ul>
+<p>Our guide to <a href="/blog/types-of-carpet-toronto">types of carpet, piles and fibres</a> goes into all of this in more detail.</p>
+
+<h2>What About Cost?</h2>
+<p>Broadloom prices vary widely with fibre, density and style, and the total cost of a job also depends on the size of the space, the underpad, removing old flooring and any stairs. We cover the main factors in <a href="/blog/carpet-installation-cost-toronto">how much new carpet costs in Toronto</a>. For an exact figure, a free in-home measure gets you a written, itemized quote.</p>
+
+<h2>See Our Broadloom in Person</h2>
+<p>We keep hundreds of carpet and broadloom styles in stock at our Bathurst Street showroom — nylon, wool and polyester, in every pile style — so you can see and feel them side by side. Or <a href="/contact">book a free in-home measure</a> and we'll bring samples to you, measure every room, plan the seams, and leave you with a clear written quote. We install broadloom across <a href="/locations/toronto">Toronto</a> and the GTA, from <a href="/locations/north-york">North York</a> to <a href="/locations/the-beaches">the Beaches</a>.</p>
+<p>Call <a href="tel:4165333366">(416) 533-3366</a> or <a href="/contact">book your free in-home measure online</a>.</p>
+`,
+  },
 ];
 
 export function getArticle(slug: string): BlogArticle | undefined {
