@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { dbConfigured, insertLead } from "@/lib/db";
+import { HOLIDAY, holidayState } from "@/lib/holiday";
 
 /**
  * Contact form handler.
@@ -111,10 +112,14 @@ export async function POST(req: Request) {
   // 2) Personalized welcome auto-reply to the customer.
   // Kept plain and personal (no images/buttons) so Gmail delivers it to the
   // Primary inbox instead of the Promotions tab.
+  // During the holiday closure the auto-reply says so instead of promising
+  // a call within one business day.
+  const onHoliday = holidayState() === "closed";
+  const holidayLine = `Thanks for reaching out — we've got your request. Our showroom is closed for the holidays (${HOLIDAY.label}) and open by appointment only, so someone from Atlas Rug & Design Centre will be in touch to set up a time for your in-home visit.`;
   const welcomeText =
 `Hi ${name},
 
-Thanks for reaching out — we've got your request, and someone from Atlas Rug & Design Centre will call you within one business day to set up your in-home visit.
+${onHoliday ? holidayLine : "Thanks for reaching out — we've got your request, and someone from Atlas Rug & Design Centre will call you within one business day to set up your in-home visit."}
 
 We're a family-owned Toronto flooring store that's been on Bathurst Street since 1959. If you'd like to reach us sooner, just call (416) 533-3366 or reply to this email.
 
@@ -125,7 +130,7 @@ Atlas Rug & Design Centre`;
   const welcomeHtml = `
     <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#222222;max-width:560px;">
       <p>Hi ${esc(name)},</p>
-      <p>Thanks for reaching out — we&apos;ve got your request, and someone from Atlas Rug &amp; Design Centre will call you within one business day to set up your in-home visit.</p>
+      <p>${onHoliday ? esc(holidayLine) : "Thanks for reaching out — we&apos;ve got your request, and someone from Atlas Rug &amp; Design Centre will call you within one business day to set up your in-home visit."}</p>
       <p>We&apos;re a family-owned Toronto flooring store that&apos;s been on Bathurst Street since 1959. If you&apos;d like to reach us sooner, just call (416) 533-3366 or reply to this email.</p>
       <p>Talk soon,<br>Ryan<br>Atlas Rug &amp; Design Centre</p>
     </div>`;
