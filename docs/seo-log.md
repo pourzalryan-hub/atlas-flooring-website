@@ -78,3 +78,10 @@ skip anything in its "Skip" list. These targets come from real Keyword Planner d
 - **Slug:** `broadloom-vs-carpet`
 - **Target keyword:** broadloom vs carpet (also: broadloom, what is broadloom, broadloom carpet). From keyword-map blog queue #2.
 - **Technical fixes:** none (monthly check done 2026-12-01).
+
+### 2026-12-15
+- **Post:** Stair Runners for Wood Stairs: Adding a Runner to Hardwood Stairs
+- **Slug:** `stair-runners-for-wood-stairs`
+- **Target keyword:** stair runners for wood stairs (also: hardwood stairs with runner). From keyword-map blog queue #3.
+- **Technical fixes:** none (monthly check done 2026-12-01).
+- **Note:** the GBP draft mentions the Dec 18 – Jan 4 holiday closure. The post itself is undated so it stays evergreen.

@@ -1092,6 +1092,71 @@ export const articles: BlogArticle[] = [
 <p>Call <a href="tel:4165333366">(416) 533-3366</a> or <a href="/contact">book your free in-home measure online</a>.</p>
 `,
   },
+  {
+    slug: "stair-runners-for-wood-stairs",
+    title: "Stair Runners for Wood Stairs: Adding a Runner to Hardwood Stairs",
+    description:
+      "Thinking of adding a runner to your hardwood stairs? How to choose a runner for wood stairs, match it to your stain, protect the wood, and whether to refinish first.",
+    category: "Stair Runners",
+    excerpt:
+      "Beautiful hardwood stairs can be slippery, noisy and hard-wearing on the wood. A runner fixes all three while keeping the wood on show. Here's how to choose and install one the right way.",
+    date: "2026-12-15",
+    image: "/images/project-stair-runner-riverdale.jpg",
+    body: `
+<p>Hardwood stairs are one of the loveliest features a home can have — and one of the most impractical. They can be slippery in socks, they echo every footstep through the house, and the treads wear and scratch where everyone walks. Adding a stair runner to wood stairs solves all of that while keeping most of the wood on show. At <a href="/about">Atlas Rug &amp; Design Centre</a> we've been fitting <a href="/stair-runners">stair runners</a> to hardwood staircases across Toronto since 1959. Here's how to get the combination of wood and runner just right.</p>
+
+<h2>Why Put a Runner on Hardwood Stairs?</h2>
+<ul>
+<li><strong>Grip and safety.</strong> Polished hardwood can be slippery, especially for children, older family members and pets. A runner gives secure footing down the centre of every step, where people actually walk.</li>
+<li><strong>Quiet.</strong> Footsteps on bare wood stairs carry, particularly in open stairwells. A runner over a firm underpad softens the sound dramatically.</li>
+<li><strong>Protecting the wood.</strong> The centre of each tread takes nearly all the wear. A runner shields that area, so the wood underneath stays in better condition for years.</li>
+<li><strong>Style.</strong> A runner frames the wood and adds colour, pattern and warmth — the staircase becomes a design feature rather than just a way upstairs.</li>
+</ul>
+<p>If you're torn between a runner and carpeting the stairs wall to wall, our comparison of <a href="/blog/stair-runner-vs-carpeted-stairs">stair runners vs carpeted stairs</a> helps you decide. The short version: if your hardwood is worth showing off, a runner is usually the answer.</p>
+
+<h2>Is Your Wood a Good Candidate?</h2>
+<p>A runner shows the edges of every tread, so take a close look at them first. The sides of the treads and the exposed parts of the risers will stay visible, so they need to look good. Ask yourself:</p>
+<ul>
+<li><strong>Are the exposed sides in decent shape?</strong> Wear and scratches in the middle will be hidden by the runner, but the outer few inches of each tread will be on display.</li>
+<li><strong>Do you like the stain colour?</strong> The runner will be chosen to complement it, so if you've been thinking about changing it, now is the time.</li>
+<li><strong>Are the stairs solid and quiet?</strong> Loose or squeaky treads should be fixed before a runner goes on top.</li>
+</ul>
+
+<h2>Should You Refinish the Stairs First?</h2>
+<p>Often, yes — and the order matters. If the exposed wood is worn, dull or a colour you no longer love, refinish the stairs <strong>before</strong> the runner goes in. Sanding and finishing around an installed runner is awkward and rarely gives a clean result. Refinishing first means fresh, even wood at the edges and a crisp line where it meets the runner.</p>
+<p>If you do refinish, give the finish time to cure fully before installation, so the tack strips and runner don't mark it. We offer <a href="/refinishing">hardwood refinishing</a> as well as runners, so we can plan the two together and time them properly. Our guide to <a href="/blog/how-long-floor-refinishing">how long floor refinishing takes</a> explains the curing timeline.</p>
+
+<h2>Choosing a Runner That Suits Your Wood</h2>
+<h3>Colour against the stain</h3>
+<ul>
+<li><strong>Dark wood</strong> (espresso, walnut tones) — lighter or mid-tone runners stand out beautifully; cream, grey or a pattern with light ground colours creates strong contrast.</li>
+<li><strong>Medium wood</strong> (natural oak, honey tones) — very versatile. Navy, charcoal, sage and patterned runners all work well.</li>
+<li><strong>Light or white-washed wood</strong> — deeper tones such as charcoal, navy or rich patterns give definition; a light runner creates a soft, airy look.</li>
+<li><strong>Painted treads and risers</strong> — a classic look in older Toronto homes. A white riser with a stained tread and a patterned runner is a timeless combination.</li>
+</ul>
+<p>The easiest way to judge is to see samples against your actual stairs in your own light — photos and showroom lighting can mislead.</p>
+
+<h3>Pattern or solid?</h3>
+<p>Patterned runners — stripes, geometrics, traditional designs — are a favourite request, and they're very good at hiding everyday wear and dirt on busy stairs. Solid runners in a textured weave like herringbone feel quieter and more architectural, and they suit modern and transitional homes.</p>
+
+<h3>Fibre</h3>
+<p><strong>Wool</strong> is the classic premium choice for runners: resilient, naturally soil-resistant and beautiful as it ages. <strong>Nylon</strong> is tough, easy to clean and our top pick for families with pets. Natural fibres like sisal and jute look great but are more textured underfoot and harder to clean. Our guide to <a href="/blog/best-stair-runner-materials">the best stair runner materials</a> compares them in depth.</p>
+
+<h2>How Wide Should a Runner Be on Wood Stairs?</h2>
+<p>The traditional standard is to leave <strong>2 to 4 inches of wood showing on each side</strong> of the runner. That frame of wood is what makes a runner look intentional and shows off the staircase. Common runner widths are 24, 32 and 36 inches; the right one depends on the width of your treads. Too narrow and the runner looks lost; too wide and you lose the wood you wanted to show. We measure every tread to find the right balance for your stairs.</p>
+
+<h2>Will a Runner Damage My Hardwood?</h2>
+<p>Installed properly, no. The tack strips that hold the runner sit at the back of each tread where the runner covers them, not on the visible faces of your wood. If you ever remove the runner, the strips come out and any small nail holes are easily filled and sanded. Meanwhile, the wood under the runner is protected from wear — many people are pleased to find it in excellent condition years later.</p>
+<p>The installation style also affects the look on wood stairs. A <strong>waterfall</strong> install drops straight over the front edge of each tread; a <strong>Hollywood</strong> install wraps tightly around it for a tailored finish. See <a href="/blog/waterfall-vs-hollywood-stair-runner">waterfall vs Hollywood stair runners</a> for the details, and <a href="/blog/stair-runner-installation">stair runner installation, step by step</a> for what happens on install day.</p>
+
+<h2>Finishing Touches</h2>
+<p>Decorative stair rods in brass, nickel or iron add a traditional detail that looks especially good against stained wood in heritage homes, such as the Victorians and semis of <a href="/locations/riverdale">Riverdale</a> and the Annex. And if your upstairs hallway is also hardwood, a matching <a href="/hallway-runners">hallway runner</a> cut from the same carpet carries the look from the staircase across the landing.</p>
+
+<h2>Book a Free In-Home Measure</h2>
+<p>Every staircase is different, so the best way to choose a runner for your wood stairs is to see it in place. We'll come to your home, measure each tread and riser, bring runner samples to hold against your wood, and give you a clear written quote — including refinishing, if your stairs need it first.</p>
+<p>Call <a href="tel:4165333366">(416) 533-3366</a> or <a href="/contact">book your free in-home measure online</a>.</p>
+`,
+  },
 ];
 
 export function getArticle(slug: string): BlogArticle | undefined {
