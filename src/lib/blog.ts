@@ -971,7 +971,7 @@ export const articles: BlogArticle[] = [
     excerpt:
       "A stair runner is only as good as its installation. Here's exactly what happens during a professional stair runner install, from the first measurement to the last step — and how to get your stairs ready.",
     date: "2026-12-08",
-    image: "/images/project-stair-runner-high-park.jpg",
+    image: "/images/project-stair-runner-leslieville.jpeg",
     body: `
 <p>You've found the perfect runner — the pattern, the colour, the feel underfoot. But how it's installed decides whether it looks crisp and stays put for years, or shifts, bunches and wears out early. Stair runner installation is precise, hands-on work, and it's also a safety issue: a loose runner on a staircase is a trip hazard. At <a href="/about">Atlas Rug &amp; Design Centre</a> we've been installing <a href="/stair-runners">stair runners</a> on Toronto staircases since 1959. Here's exactly what a professional carpet runner installation for stairs involves, step by step, so you know what to expect.</p>
 
@@ -1101,7 +1101,7 @@ export const articles: BlogArticle[] = [
     excerpt:
       "Beautiful hardwood stairs can be slippery, noisy and hard-wearing on the wood. A runner fixes all three while keeping the wood on show. Here's how to choose and install one the right way.",
     date: "2026-12-15",
-    image: "/images/project-stair-runner-riverdale.jpg",
+    image: "/images/project-stair-runner-beaches.jpg",
     body: `
 <p>Hardwood stairs are one of the loveliest features a home can have — and one of the most impractical. They can be slippery in socks, they echo every footstep through the house, and the treads wear and scratch where everyone walks. Adding a stair runner to wood stairs solves all of that while keeping most of the wood on show. At <a href="/about">Atlas Rug &amp; Design Centre</a> we've been fitting <a href="/stair-runners">stair runners</a> to hardwood staircases across Toronto since 1959. Here's how to get the combination of wood and runner just right.</p>
 
@@ -1154,6 +1154,73 @@ export const articles: BlogArticle[] = [
 
 <h2>Book a Free In-Home Measure</h2>
 <p>Every staircase is different, so the best way to choose a runner for your wood stairs is to see it in place. We'll come to your home, measure each tread and riser, bring runner samples to hold against your wood, and give you a clear written quote — including refinishing, if your stairs need it first.</p>
+<p>Call <a href="tel:4165333366">(416) 533-3366</a> or <a href="/contact">book your free in-home measure online</a>.</p>
+`,
+  },
+  {
+    slug: "modern-stair-runner-ideas",
+    title: "Modern Stair Runner Ideas: Herringbone, Striped & Patterned Styles",
+    description:
+      "Modern stair runner ideas from real Toronto staircases: herringbone, striped, geometric and solid runners — plus how to choose a style that suits your stairs.",
+    category: "Stair Runners",
+    excerpt:
+      "Herringbone, stripes, bold geometrics or a clean solid? Here are the modern stair runner styles we're asked about most, shown on real staircases, and how to pick the right one for yours.",
+    date: "2026-12-18",
+    image: "/images/project-stair-runner-forest-hill.jpg",
+    body: `
+<p>A stair runner used to mean one thing: a traditional patterned carpet held down with brass rods. Today there's a whole range of modern stair runners — crisp herringbones, bold stripes, graphic geometrics and clean solid colours — that can make a staircase look fresh, tailored and very current. At <a href="/about">Atlas Rug &amp; Design Centre</a> we've been installing <a href="/stair-runners">stair runners</a> on Toronto staircases since 1959. Below are the modern styles we're asked about most, shown on real staircases from our project photos, with practical advice on choosing the right one for your home.</p>
+
+<h2>Herringbone Stair Runners</h2>
+<figure style="margin:1.5rem 0 2rem">
+<img src="/images/project-stair-runner-forest-hill.jpg" alt="Grey and white herringbone stair runner with black bound edges on dark-stained wood stairs" loading="lazy" style="width:100%;height:auto;border-radius:1rem" />
+<figcaption style="font-size:0.9rem;color:#6B6B6B;margin-top:0.5rem">A grey-and-white herringbone with black bound edges, framed by dark-stained treads.</figcaption>
+</figure>
+<p>Herringbone is the style that best bridges modern and classic. The woven zigzag gives texture and movement without a busy pattern, so it suits everything from a sleek townhouse to a century home. It's practical too: the texture disguises everyday traffic between cleanings, and a tight weave gives good footing.</p>
+<p>A contrasting binding, like the black edge in the photo above, sharpens the look and gives the runner a crisp, tailored outline against the wood. A tonal binding that matches the runner reads softer and more understated.</p>
+<p><strong>Best for:</strong> anyone who wants texture and a tailored look without committing to a bold pattern.</p>
+
+<h2>Striped Stair Runners</h2>
+<figure style="margin:1.5rem 0 2rem">
+<img src="/images/project-stair-runner-riverdale.jpg" alt="Black, grey and cream pinstripe stair runner on black-painted stairs beside bold black and white wallpaper, continuing onto a landing" loading="lazy" style="width:100%;height:auto;border-radius:1rem" />
+<figcaption style="font-size:0.9rem;color:#6B6B6B;margin-top:0.5rem">A fine pinstripe on black-painted stairs, carried onto the landing — stripes running up the stairs and across the landing.</figcaption>
+</figure>
+<p>Stripes are one of the most popular modern choices. Running vertically up the stairs, they draw the eye upward and can make a staircase feel taller and more graphic. Navy and cream is a timeless pairing; black, grey and white reads sharper and more contemporary, especially against painted stairs; multi-coloured stripes bring personality to a family home.</p>
+<p>Stripes need a careful installer, because any drift is obvious. The runner has to be perfectly centred and square on every step, and on landings, winders and turns each piece is cut and fitted by hand so the lines stay straight. Notice in the photo how the stripes change direction on the landing — that's a deliberate design choice, planned before any carpet is cut.</p>
+<p><strong>Best for:</strong> making a statement, especially on straight staircases — and on turning stairs, with an installer who fits each step individually.</p>
+
+<h2>Bold Geometric Runners</h2>
+<figure style="margin:1.5rem 0 2rem">
+<img src="/images/project-stair-runner-yorkville.jpg" alt="Black and cream geometric key-pattern stair runner with black bound edges on oak stairs" loading="lazy" style="width:100%;height:auto;border-radius:1rem" />
+<figcaption style="font-size:0.9rem;color:#6B6B6B;margin-top:0.5rem">A black-and-cream geometric with black bound edges — graphic, but grounded by the oak on either side.</figcaption>
+</figure>
+<p>Diamonds, key patterns, trellis designs and other graphic motifs turn a staircase into a focal point. They work especially well in a front hall where the stairs are the first thing you see, and a busy pattern is very forgiving of dirt and wear.</p>
+<p>The key is scale and alignment. The pattern should be large enough to read from the bottom of the stairs, and the repeat should line up cleanly from one step to the next. We plan where the pattern will fall on each tread before anything is fastened, so the design looks centred and intentional all the way up.</p>
+<p><strong>Best for:</strong> front-hall staircases and homeowners who want the stairs to be a feature.</p>
+
+<h2>Solid Runners: Clean and Architectural</h2>
+<figure style="margin:1.5rem 0 2rem">
+<img src="/images/project-stair-runner-midtown.jpg" alt="Solid black stair runner on light wood treads with white risers" loading="lazy" style="width:100%;height:auto;border-radius:1rem" />
+<figcaption style="font-size:0.9rem;color:#6B6B6B;margin-top:0.5rem">A solid black runner against light wood and white risers — simple, high-contrast and modern.</figcaption>
+</figure>
+<p>Modern doesn't have to mean patterned. A solid runner is the cleanest, most architectural look of all, and it lets the wood and the staircase itself do the talking. Go dark — black or charcoal — against light wood and white risers for strong contrast, or choose a soft cream or oatmeal for a calm, airy staircase. A contrasting border on a solid runner adds definition without any pattern, like a picture frame around the carpet.</p>
+<p>Solid runners in tough fibres such as solution-dyed nylon are also very practical for busy family stairs. Textured solids — ribbed weaves, loop piles or a subtle tonal pattern — add interest while staying understated.</p>
+<p><strong>Best for:</strong> minimalist and transitional homes, and anyone who wants a timeless look that won't date.</p>
+
+<h2>How to Choose a Modern Stair Runner</h2>
+<ul>
+<li><strong>Start with the wood.</strong> Pick a runner that contrasts with or complements your stain or paint. Our guide to <a href="/blog/stair-runners-for-wood-stairs">stair runners for wood stairs</a> covers colour pairings in detail.</li>
+<li><strong>Match pattern scale to the staircase.</strong> Large patterns suit wide, grand stairs; smaller patterns and herringbones suit narrower flights.</li>
+<li><strong>Think about turns.</strong> Stripes and large geometrics need careful fitting on winders, landings and curves. Herringbone and solids are more forgiving.</li>
+<li><strong>Consider wear and pets.</strong> Patterns and textures hide traffic and pet hair better than flat solid colours. Wool and nylon are the most durable fibres; see <a href="/blog/best-stair-runner-materials">the best stair runner materials</a>.</li>
+<li><strong>Pull colours from the home.</strong> Taking runner colours from wallpaper, rugs, paint or furniture already in the house makes the staircase feel connected to the rest of the home.</li>
+<li><strong>Decide on the finish.</strong> Bindings, borders and installation style all change the look. A Hollywood install gives a more tailored profile than waterfall; read <a href="/blog/waterfall-vs-hollywood-stair-runner">waterfall vs Hollywood stair runners</a>.</li>
+</ul>
+
+<h2>See More Real Staircases</h2>
+<p>Browse our <a href="/projects">project gallery</a> for more stair runners we've installed across Toronto. And if you'd like the look to continue across the landing or upstairs hall, a matching <a href="/hallway-runners">hallway runner</a> can be cut from the same carpet.</p>
+
+<h2>Book a Free In-Home Measure</h2>
+<p>The best way to choose a runner style is to see samples on your own stairs, in your own light. We'll come to your home, measure every step, bring a selection of modern runners to compare against your wood, and give you a clear written quote. We install stair runners across <a href="/locations/toronto">Toronto</a> and the GTA.</p>
 <p>Call <a href="tel:4165333366">(416) 533-3366</a> or <a href="/contact">book your free in-home measure online</a>.</p>
 `,
   },

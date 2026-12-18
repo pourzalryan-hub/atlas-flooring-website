@@ -85,3 +85,23 @@ skip anything in its "Skip" list. These targets come from real Keyword Planner d
 - **Target keyword:** stair runners for wood stairs (also: hardwood stairs with runner). From keyword-map blog queue #3.
 - **Technical fixes:** none (monthly check done 2026-12-01).
 - **Note:** the GBP draft mentions the Dec 18 – Jan 4 holiday closure. The post itself is undated so it stays evergreen.
+
+### 2026-12-18
+- **Post:** Modern Stair Runner Ideas: Herringbone, Striped & Patterned Styles
+- **Slug:** `modern-stair-runner-ideas`
+- **Target keyword:** modern stair runners (also: herringbone / striped / patterned stair runner). From keyword-map blog queue #4.
+- **Small fixes:**
+  - Changed the hero photo on `stair-runner-installation`. It showed fully carpeted stairs, so it now shows a striped runner (leslieville.jpeg).
+  - Changed the hero photo on `stair-runners-for-wood-stairs`. It showed black-painted stairs, so it now shows a runner on stained wood stairs (beaches.jpg).
+- **⚠ For Ryan (not fixed):** most stair-runner project photos don't match their write-ups in `src/lib/projects.ts`. For example:
+  - `project-stair-runner-yorkville.jpg` shows a black/cream geometric runner, but the text says grey herringbone.
+  - `high-park.jpg` shows fully carpeted charcoal stairs, but the text says a navy/cream striped runner.
+  - `annex.jpg` shows a beige textured runner, but the text says a navy geometric.
+  - `riverdale.jpg` shows a black pinstripe on painted stairs, but the text says cream with a charcoal border.
+  - `beaches.jpg` shows a flecked grey runner, but the text says sisal with brass rods.
+  - `midtown.jpg` shows a solid black runner, but the text says a red Persian design.
+  - `etobicoke.jpg` and `north-york-semi.jpg` show fully carpeted stairs, but the text says runners.
+  - `leslieville.jpeg` shows a striped runner, but the text says fully carpeted.
+  - `rosedale.jpeg` shows stripes, but the text says a navy border on curved stairs.
+
+  Only Forest Hill is close. Either the photos or the stories need correcting. I didn't change them, because I can't tell which is right. The new post describes each photo only by what's visible and doesn't repeat any project story.
