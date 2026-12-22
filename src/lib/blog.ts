@@ -1224,6 +1224,82 @@ export const articles: BlogArticle[] = [
 <p>Call <a href="tel:4165333366">(416) 533-3366</a> or <a href="/contact">book your free in-home measure online</a>.</p>
 `,
   },
+  {
+    slug: "non-slip-stair-runners",
+    title: "Non-Slip Stair Runners & Carpet: Safer Stairs for Kids, Seniors & Pets",
+    description:
+      "How to make slippery stairs safer with a non-slip runner or stair carpet: what prevents slipping, the best carpet for grip, and what to avoid for kids, seniors and pets.",
+    category: "Stair Runners",
+    excerpt:
+      "Polished wood stairs and socks don't mix. Here's how a properly installed runner or stair carpet makes stairs safer for little ones, older family members and pets — and the mistakes that make things worse.",
+    date: "2026-12-22",
+    image: "/images/project-stair-runner-east-york.jpg",
+    body: `
+<p>Bare hardwood stairs look beautiful, but they can be slippery — especially in socks, for small children who are still finding their feet, for older family members, and for dogs whose claws can't grip a polished finish. Making stairs safer is one of the best reasons to add carpet to them. At <a href="/about">Atlas Rug &amp; Design Centre</a> we've been installing <a href="/stair-runners">stair runners</a> and stair carpet since 1959, and here's our honest guide to non-slip stairs: what actually works, which carpets give the best grip, and the mistakes to avoid.</p>
+
+<h2>What Makes Stairs Slippery?</h2>
+<p>Most slips on stairs happen for a handful of reasons:</p>
+<ul>
+<li><strong>Smooth, polished surfaces</strong> — hardwood, painted treads, laminate and vinyl give very little grip to socks, slippers and paws.</li>
+<li><strong>The front edge of the step</strong> — the nose of each tread is where feet land when coming down, and where a foot is most likely to slide off.</li>
+<li><strong>Loose coverings</strong> — a mat, rug or runner that isn't properly fixed can shift underfoot, which is worse than having nothing at all.</li>
+<li><strong>Hard-to-see edges</strong> — on stairs where every step is the same colour, it can be hard to judge where one ends and the next begins, especially for people with weaker eyesight or in dim light.</li>
+</ul>
+<p>A well-chosen, properly installed carpet or runner addresses most of these at once.</p>
+
+<h2>Option 1: A Non-Slip Stair Runner</h2>
+<p>A runner covers the centre of each step — the area people actually walk on — while leaving wood showing on either side. It gives soft, grippy footing exactly where it's needed and keeps the look of your hardwood. For most families, a runner is the best balance of safety and style.</p>
+<p>The crucial word is <em>installed</em>. On stairs, a "non-slip runner" isn't a loose rug with a rubber backing — it's a runner that's fixed to every step. We fasten runners with tack strips at the back of each tread and stretch them tight over a firm underpad, so they can't shift, bunch or creep. The tack strips sit where the runner covers them, so they don't mark the visible wood. Our guide to <a href="/blog/stair-runner-installation">stair runner installation</a> walks through exactly how it's done.</p>
+
+<h2>Option 2: Full Stair Carpet for Maximum Grip</h2>
+<p>If safety is your top priority — toddlers, aging parents, someone recovering from surgery, or a large or elderly dog — wall-to-wall stair carpet gives the most grip, because every inch of every tread is covered, including the edges where a foot or paw might land. It's also the softest and quietest option. See our <a href="/stair-carpet">stair carpet installation</a> page for details, and our comparison of <a href="/blog/stair-runner-vs-carpeted-stairs">stair runners vs carpeted stairs</a> if you're weighing the two.</p>
+
+<h2>Which Carpet Gives the Best Grip?</h2>
+<p>Not all carpet is equally safe on stairs. For non-slip stairs, look for:</p>
+<ul>
+<li><strong>Low to medium pile.</strong> Very deep, plush carpet can feel unstable underfoot and makes the edge of each step harder to find. A dense, lower pile gives firmer, more confident footing.</li>
+<li><strong>High density.</strong> Tightly packed yarn stays firm and springs back, rather than crushing into a slippery, flattened path down the centre.</li>
+<li><strong>A firm underpad.</strong> A thick, soft pad lets the carpet roll and move around the nose of each step. A dense, firm pad keeps it tight and stable. Our <a href="/blog/best-carpet-underpad-guide">underpad guide</a> explains why.</li>
+<li><strong>Texture.</strong> Textured weaves such as herringbone, ribbed or flat-woven runners give feet something to grip. Our <a href="/blog/modern-stair-runner-ideas">modern stair runner ideas</a> show some of these styles.</li>
+</ul>
+
+<h2>Non-Slip Stairs for Pets</h2>
+<p>Dogs, especially older dogs or large breeds, often struggle on bare wood stairs. A runner or stair carpet helps them climb with confidence and protects the wood from claw scratches. A few pet-specific tips:</p>
+<ul>
+<li><strong>Choose nylon.</strong> It's tough, springs back under heavy traffic and cleans up well after accidents — our top pick for pet households.</li>
+<li><strong>Be careful with loop pile.</strong> Berber and other loop carpets are durable, but loops can snag on claws. A cut pile or tight flat-weave is usually a safer bet with dogs and cats.</li>
+<li><strong>Avoid natural fibres for messy pets.</strong> Sisal and jute look great but absorb moisture and are harder to clean.</li>
+</ul>
+<p>Our guide to <a href="/blog/best-stair-runner-materials">the best stair runner materials</a> compares fibres in more detail.</p>
+
+<h2>Making Stairs Safer for Seniors</h2>
+<p>For older family members, grip is only part of the picture. Consider:</p>
+<ul>
+<li><strong>Visual contrast.</strong> A runner in a colour that contrasts with the wood makes each step easier to see. A patterned runner with a strong border can also help define each tread — but very busy, high-contrast patterns can be disorienting for some people, so choose with the person who'll use the stairs.</li>
+<li><strong>Full coverage.</strong> If someone uses a cane or tends to step near the edges, full stair carpet removes any change of surface from wood to carpet.</li>
+<li><strong>A firm, low surface.</strong> A dense, low pile over a firm pad gives stable footing for less steady feet.</li>
+<li><strong>Handrails and lighting.</strong> Carpet works best alongside a sturdy handrail and good lighting at the top and bottom of the stairs.</li>
+</ul>
+
+<h2>Non-Slip Stairs for Kids</h2>
+<p>Children run up and down stairs in socks constantly. A runner or stair carpet softens the inevitable bumps and gives little feet better traction. Choose a durable, stain-resistant fibre (nylon is hard to beat), and a pattern or texture that hides the everyday marks a family staircase picks up.</p>
+
+<h2>What to Avoid</h2>
+<ul>
+<li><strong>Loose rugs or mats on stairs.</strong> Never lay a runner, rug or mat on stairs without fixing it down. Even a rubber-backed runner can slide off the nose of a step.</li>
+<li><strong>Stick-on carpet treads that lift.</strong> Individual adhesive treads can peel at the corners over time and become a trip hazard if they aren't kept firmly in place.</li>
+<li><strong>Thick, soft pads.</strong> Extra cushioning feels nice but can make the carpet unstable on the edge of each step.</li>
+<li><strong>DIY installation that isn't tight.</strong> A runner that's poorly stretched or under-secured can loosen and shift. On stairs, a professional, properly secured installation matters.</li>
+</ul>
+
+<h2>Hallways and Landings Too</h2>
+<p>Slippery floors don't stop at the top of the stairs. For upstairs hallways and landings, our <a href="/hallway-runners">hallway runners</a> go down over a non-slip rug pad cut to the same size, or can be fixed to the floor for long or busy halls, so they stay flat and in place on hardwood, vinyl or tile.</p>
+
+<h2>Book a Free In-Home Measure</h2>
+<p>Every staircase and every family is different. We'll come to your home, look at your stairs, talk about who uses them, and recommend the safest option — a runner, full stair carpet, or both — with samples to see against your own wood and a clear written quote. We make stairs safer across <a href="/locations/toronto">Toronto</a> and the GTA, from <a href="/locations/east-york">East York</a> to <a href="/locations/etobicoke">Etobicoke</a>.</p>
+<p>Call <a href="tel:4165333366">(416) 533-3366</a> or <a href="/contact">book your free in-home measure online</a>.</p>
+`,
+  },
 ];
 
 export function getArticle(slug: string): BlogArticle | undefined {

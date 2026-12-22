@@ -105,3 +105,10 @@ skip anything in its "Skip" list. These targets come from real Keyword Planner d
   - `rosedale.jpeg` shows stripes, but the text says a navy border on curved stairs.
 
   Only Forest Hill is close. Either the photos or the stories need correcting. I didn't change them, because I can't tell which is right. The new post describes each photo only by what's visible and doesn't repeat any project story.
+
+### 2026-12-22
+- **Post:** Non-Slip Stair Runners & Carpet: Safer Stairs for Kids, Seniors & Pets
+- **Slug:** `non-slip-stair-runners`
+- **Target keyword:** non slip runners / non slip carpet for stairs. From keyword-map blog queue #5.
+- **Technical fixes:** none (monthly check done 2026-12-01).
+- **Still open for Ryan:** stair-runner project photos vs write-ups mismatch (see 2026-12-18 entry).
