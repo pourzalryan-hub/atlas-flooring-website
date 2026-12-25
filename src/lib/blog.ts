@@ -1300,6 +1300,72 @@ export const articles: BlogArticle[] = [
 <p>Call <a href="tel:4165333366">(416) 533-3366</a> or <a href="/contact">book your free in-home measure online</a>.</p>
 `,
   },
+  {
+    slug: "stair-runner-for-curved-stairs",
+    title: "Stair Runners for Curved Stairs, Winders and Landings",
+    description:
+      "Can you put a runner on curved stairs? Yes. Here's how a stair runner is fitted to curved, winder and pie-shaped steps, and how to choose one that turns well.",
+    category: "Stair Runners",
+    excerpt:
+      "Curved staircases and winder steps are some of the most beautiful stairs to dress with a runner — and the trickiest. Here's how it's done properly, and what to know before you choose.",
+    date: "2026-12-25",
+    image: "/images/project-stair-runner-rosedale.jpeg",
+    body: `
+<p>A runner on a straight staircase is a satisfying job. A runner on a curved staircase, or one that turns with winder steps, is a craft. Each step is a different shape, the runner has to stay centred as the stairs sweep around, and any pattern has to look intentional the whole way up. Done well, a curved stair runner is one of the most striking features a home can have. At <a href="/about">Atlas Rug &amp; Design Centre</a> we've been installing <a href="/stair-runners">stair runners</a> on Toronto staircases of every shape since 1959. Here's how a stair runner for curved stairs is actually fitted, and how to choose one that turns beautifully.</p>
+
+<h2>Can You Put a Runner on Curved Stairs?</h2>
+<p>Yes. Curved staircases, winders and stairs with landings can all take a runner — it simply takes more skill, more time and careful on-site cutting. The short version of how it works: instead of running one continuous length of carpet down the stairs, the installer fits the runner step by step, cutting and mitering it so it follows the turn while staying centred and tight on every tread.</p>
+
+<h2>Know Your Staircase: The Main Types of Turning Stairs</h2>
+<ul>
+<li><strong>Winder stairs</strong> — where a staircase turns a corner using wedge-shaped (pie-shaped) steps instead of a flat landing. Very common in older Toronto semis and detached homes where space was tight.</li>
+<li><strong>Curved or sweeping staircases</strong> — where the stair gently curves along its length, often found in grander entrance halls. Every tread is a slightly different shape.</li>
+<li><strong>Stairs with a landing</strong> — a straight flight that turns at a flat landing, sometimes with steps continuing in a new direction.</li>
+<li><strong>Bullnose or flared bottom steps</strong> — where the first one or two steps are rounded or wider at one or both ends. They're a lovely detail and need careful wrapping.</li>
+</ul>
+<p>Many homes combine several of these, which is why we always measure curved and non-standard stairs in person before quoting.</p>
+
+<h2>How a Runner Is Fitted to Curved and Winder Stairs</h2>
+<h3>1. Measuring every step individually</h3>
+<p>On a straight stair, most treads are the same. On a curved or winder stair, they're not: the depth changes from the inside of the turn to the outside, and every pie-shaped step is its own shape. We measure each tread and riser, and plan where the runner's centre line will sit through the turn so the same amount of wood shows on both sides as the stairs curve.</p>
+
+<h3>2. Planning the cuts</h3>
+<p>A runner can't simply bend around a corner — carpet doesn't stretch sideways that way. So the runner is cut into pieces that follow the turn. On winders, that usually means fitting each step individually. Where the runner changes direction, the pieces are joined with mitred cuts at the back of the tread or at the riser, so the join sits in the crease of the step where it's least visible.</p>
+
+<h3>3. Keeping edges and patterns aligned</h3>
+<p>The bound edges of the runner need to line up from piece to piece, and any pattern needs to look continuous. On a curved stair, the installer has to decide how the pattern will flow through the turn before the first cut is made. Our guide to <a href="/blog/stair-runner-installation">stair runner installation</a> explains the core steps — measuring, underpad, tack strips, stretching — that every runner shares; on curves, each of those steps is simply done one tread at a time.</p>
+
+<h3>4. Securing each piece</h3>
+<p>Each section is stretched over a firm underpad and fixed into tack strips at the back of the tread, just as on a straight stair. Because every piece is secured on its own step, the runner stays tight and safe even through the turn.</p>
+
+<h3>5. Bullnose and flared steps</h3>
+<p>A rounded bottom step can be handled a couple of ways: the runner can stop at the flat part of the tread with the curve left as wood, or the carpet can be wrapped around the bullnose for a fully tailored finish. A Hollywood (wrapped) installation is ideal for shaped or bullnose treads; see <a href="/blog/waterfall-vs-hollywood-stair-runner">waterfall vs Hollywood stair runners</a> for the difference.</p>
+
+<h2>Choosing a Runner for a Curved Staircase</h2>
+<p>Some runners turn corners more gracefully than others. Things to think about:</p>
+<ul>
+<li><strong>Stripes</strong> look fantastic on curved stairs but are the most demanding. Every piece has to be cut so the stripes stay square to the front of each tread, and any small misalignment is visible. Choose an installer who will fit each step individually.</li>
+<li><strong>Large, bold patterns</strong> need careful planning so the motif lands sensibly on each oddly shaped step. A smaller repeat is often easier to make look right on winders.</li>
+<li><strong>Herringbone, textured weaves and solids</strong> are the most forgiving. Joins and changes of direction are much less noticeable, which makes them a great choice for complex staircases.</li>
+<li><strong>A bound border</strong> frames the runner and makes the curve read beautifully — but it must stay parallel to the edges of the stairs, so it takes precise cutting.</li>
+<li><strong>Thinner, more flexible runners</strong> are easier to fit tightly around shaped treads than very thick, stiff ones.</li>
+</ul>
+<p>For more on styles, see our <a href="/blog/modern-stair-runner-ideas">modern stair runner ideas</a>.</p>
+
+<h2>Runner or Full Carpet on Curved Stairs?</h2>
+<p>A runner shows off the wood on a curved staircase, which is often exactly why people love these stairs. But on winders with very narrow inside edges, or where safety is the priority, wall-to-wall stair carpet is worth considering: it covers every part of each step, including the narrow inside of the turn, for maximum grip. See our <a href="/stair-carpet">stair carpet installation</a> page, or our comparison of <a href="/blog/stair-runner-vs-carpeted-stairs">stair runners vs carpeted stairs</a>.</p>
+
+<h2>How Long Does It Take, and What Affects the Cost?</h2>
+<p>A standard straight staircase of 12 to 16 steps typically takes three to five hours. Curved stairs, winders and landings take longer, because each step is measured, cut and fitted by hand. For the same reason, they cost more to install than a straight run, and they can use more runner material too. The number of turning steps, the runner you choose and the installation style all affect the price. We give an exact written quote after measuring your stairs in person.</p>
+
+<h2>What About Landings?</h2>
+<p>Landings raise their own questions: carry the runner across, carpet the whole landing, or leave it as wood? The answer depends on the size of the landing, how the stairs continue, and the look you want. A matching <a href="/hallway-runners">hallway runner</a> cut from the same carpet can also carry the design from the top of the stairs along the upstairs hall.</p>
+
+<h2>Book a Free In-Home Measure</h2>
+<p>Curved and winder staircases are never quoted from a photo. We'll come to your home, measure every step, show you how your chosen runner will turn the corners, bring samples to see against your own wood, and give you a clear written quote. We install stair runners across <a href="/locations/toronto">Toronto</a> and the GTA, from <a href="/locations/rosedale">Rosedale</a> to <a href="/locations/forest-hill">Forest Hill</a>.</p>
+<p>Call <a href="tel:4165333366">(416) 533-3366</a> or <a href="/contact">book your free in-home measure online</a>.</p>
+`,
+  },
 ];
 
 export function getArticle(slug: string): BlogArticle | undefined {

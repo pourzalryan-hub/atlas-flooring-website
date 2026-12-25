@@ -112,3 +112,11 @@ skip anything in its "Skip" list. These targets come from real Keyword Planner d
 - **Target keyword:** non slip runners / non slip carpet for stairs. From keyword-map blog queue #5.
 - **Technical fixes:** none (monthly check done 2026-12-01).
 - **Still open for Ryan:** stair-runner project photos vs write-ups mismatch (see 2026-12-18 entry).
+
+### 2026-12-25
+- **Post:** Stair Runners for Curved Stairs, Winders and Landings
+- **Slug:** `stair-runner-for-curved-stairs`
+- **Target keyword:** stair runner for curved stairs (also: curved stair runner, winder stairs). From keyword-map blog queue #6.
+- **Technical fixes:** none (monthly check is due on the first run of January).
+- **Note:** landings are only touched on briefly so queue #7 (stair runner with landing) can go deep next run.
+- **Still open for Ryan:** stair-runner project photos vs write-ups mismatch (see 2026-12-18 entry).
